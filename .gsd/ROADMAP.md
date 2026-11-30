@@ -25,13 +25,13 @@ updated: 2026-11-30T17:37:00+05:30
 ## Phases
 
 ### Phase 1: Foundation & Public Storefront
-**Status:** ⬜ Not Started  
+**Status:** ✅ Complete  
 **Objective:** Establish Next.js App Router project architecture, design system component library, database connectivity (PostgreSQL + Prisma), and implement public-facing screens (Homepage, Marketplace, Product Details).  
 **Requirements:** REQ-01, REQ-02, REQ-03  
 
 **Plans:**
-- [ ] Plan 1.1: Next.js + Tailwind + Prisma project scaffold and design token setup
-- [ ] Plan 1.2: Public storefront implementation (Homepage, Marketplace with search/filter, Chemical Details)
+- [x] Plan 1.1: Next.js + Tailwind + Prisma project scaffold and design token setup
+- [x] Plan 1.2: Public storefront implementation (Homepage, Marketplace with search/filter, Chemical Details)
 
 ---
 
@@ -87,7 +87,7 @@ updated: 2026-11-30T17:37:00+05:30
 
 | Phase | Status | Plans | Complete |
 |-------|--------|-------|----------|
-| 1. Foundation & Public Storefront | ⬜ | 0/2 | — |
+| 1. Foundation & Public Storefront | ✅ | 2/2 | 100% |
 | 2. Auth, Onboarding & KYC | ⬜ | 0/2 | — |
 | 3. Catalog & Compliance Engine | ⬜ | 0/2 | — |
 | 4. Commercial Procurement | ⬜ | 0/2 | — |

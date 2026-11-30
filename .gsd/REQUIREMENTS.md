@@ -14,9 +14,9 @@ Functional and non-functional requirements derived directly from [SPEC.md](file:
 
 | ID | Requirement | Source | Phase | Status |
 |----|-------------|--------|-------|--------|
-| **REQ-01** | Next.js App Router project scaffolding with TypeScript, Tailwind CSS, PostgreSQL schema, and Prisma ORM client. | SPEC Goal 1 | 1 | Pending |
-| **REQ-02** | Reusable UI design system component library (Navigation, Buttons, Badges, Tables, Cards, Modals, Forms) implementing ChemNex Industrial theme (`#0B0B0C`, `#FFFFFF`, `#C6F432`, `#475569`). | SPEC Goal 1 | 1 | Pending |
-| **REQ-03** | Public Storefront routes: Homepage, Marketplace with search/filter, and Product Details with CAS & SDS/CoA views. | SPEC Goal 1, 3 | 1 | Pending |
+| **REQ-01** | Next.js App Router project scaffolding with TypeScript, Tailwind CSS, PostgreSQL schema, and Prisma ORM client. | SPEC Goal 1 | 1 | Complete |
+| **REQ-02** | Reusable UI design system component library (Navigation, Buttons, Badges, Tables, Cards, Modals, Forms) implementing ChemNex Industrial theme (`#0B0B0C`, `#FFFFFF`, `#C6F432`, `#475569`). | SPEC Goal 1 | 1 | Complete |
+| **REQ-03** | Public Storefront routes: Homepage, Marketplace with search/filter, and Product Details with CAS & SDS/CoA views. | SPEC Goal 1, 3 | 1 | Complete |
 | **REQ-04** | Authentication system (Email/Password + Session management) supporting Buyer and Supplier personas. | SPEC Goal 2 | 2 | Pending |
 | **REQ-05** | Company KYC Onboarding wizard collecting GSTIN, PAN, Registered Address, Business Type, and statutory documents. | SPEC Goal 2 | 2 | Pending |
 | **REQ-06** | Company verification state management (Unverified, Pending Review, Verified, Rejected, Suspended) with document review queue for Admins. | SPEC Goal 2, 5 | 2 | Pending |
