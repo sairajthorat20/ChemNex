@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
+import { setStoredSession, UserSession } from '@/lib/session';
 
 export const RegisterForm: React.FC = () => {
   const router = useRouter();
@@ -12,12 +13,23 @@ export const RegisterForm: React.FC = () => {
   const [fullName, setFullName] = useState('Vikramaditya Rao');
   const [email, setEmail] = useState('procurement@bharatformulations.in');
   const [phone, setPhone] = useState('+91 98201 44820');
-  const [password, setPassword] = useState('••••••••••••');
+  const [password, setPassword] = useState('ChemNexSecure2026!');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+
+    const newSession: UserSession = {
+      id: `usr_${Date.now()}`,
+      name: fullName,
+      email: email,
+      role: role,
+      companyName: companyName,
+      isVerified: false,
+      token: `jwt_reg_${Date.now()}`,
+    };
+    setStoredSession(newSession);
 
     setTimeout(() => {
       setIsLoading(false);

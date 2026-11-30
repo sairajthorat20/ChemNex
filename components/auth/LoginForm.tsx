@@ -4,27 +4,47 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
+import { setStoredSession, defaultAccounts, UserSession } from '@/lib/session';
 
 export const LoginForm: React.FC = () => {
   const router = useRouter();
   const [email, setEmail] = useState('buyer@chemnex.in');
-  const [password, setPassword] = useState('••••••••••••');
+  const [password, setPassword] = useState('ChemNex2026!');
   const [selectedRole, setSelectedRole] = useState<'BUYER' | 'SUPPLIER' | 'ADMIN'>('BUYER');
   const [isForgot, setIsForgot] = useState(false);
   const [forgotEmail, setForgotEmail] = useState('');
   const [resetSent, setResetSent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [loginSuccess, setLoginSuccess] = useState<string | null>(null);
 
   const handleRoleQuickSelect = (role: 'BUYER' | 'SUPPLIER' | 'ADMIN') => {
     setSelectedRole(role);
-    if (role === 'BUYER') setEmail('buyer@chemnex.in');
-    else if (role === 'SUPPLIER') setEmail('supplier@chemnex.in');
-    else if (role === 'ADMIN') setEmail('admin@chemnex.in');
+    if (role === 'BUYER') {
+      setEmail('buyer@chemnex.in');
+      setPassword('ChemNex2026!');
+    } else if (role === 'SUPPLIER') {
+      setEmail('supplier@chemnex.in');
+      setPassword('ChemNex2026!');
+    } else if (role === 'ADMIN') {
+      setEmail('admin@chemnex.in');
+      setPassword('ChemNex2026!');
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+
+    // Save actual authenticated session
+    const baseAccount = defaultAccounts[selectedRole];
+    const session: UserSession = {
+      ...baseAccount,
+      email: email,
+      token: `jwt_sess_${Date.now()}_${Math.random().toString(36).substring(7)}`,
+    };
+
+    setStoredSession(session);
+    setLoginSuccess(`Signed in as ${session.name} (${session.role})`);
 
     setTimeout(() => {
       setIsLoading(false);

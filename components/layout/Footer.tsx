@@ -45,11 +45,11 @@ export const Footer: React.FC = () => {
               Compliance &amp; Legal
             </h4>
             <ul className="space-y-2 text-sm text-slate-400">
-              <li><Link href="/compliance" className="hover:text-accent">Statutory KYC Rules</Link></li>
-              <li><Link href="/compliance/poisons" className="hover:text-accent">Poisons Act Verification</Link></li>
-              <li><Link href="/compliance/sds" className="hover:text-accent">Safety Data Sheets (SDS)</Link></li>
-              <li><Link href="/compliance/gstin" className="hover:text-accent">GSTIN &amp; PAN Audit</Link></li>
-              <li><Link href="/terms" className="hover:text-accent">Enterprise Terms</Link></li>
+              <li><Link href="/compliance-review" className="hover:text-accent">Statutory KYC Rules</Link></li>
+              <li><Link href="/compliance-review" className="hover:text-accent">Poisons Act Verification</Link></li>
+              <li><Link href="/compliance-review" className="hover:text-accent">Safety Data Sheets (SDS)</Link></li>
+              <li><Link href="/admin/verifications" className="hover:text-accent">GSTIN &amp; PAN Audit</Link></li>
+              <li><Link href="/about" className="hover:text-accent">About ChemNex &amp; Terms</Link></li>
             </ul>
           </div>
 
