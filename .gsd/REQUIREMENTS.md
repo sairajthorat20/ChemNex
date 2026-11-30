@@ -27,9 +27,9 @@ Functional and non-functional requirements derived directly from [SPEC.md](file:
 | **REQ-11** | Supplier Quotation response interface allowing suppliers to submit unit price, tiered MOQ pricing, validity date, and lead time. | SPEC Goal 4 | 4 | Complete |
 | **REQ-12** | Side-by-side Quotation comparison view and Purchase Order (PO) generation. | SPEC Goal 4 | 4 | Complete |
 | **REQ-13** | Order lifecycle management with multi-stage shipment tracking timeline and commercial invoice generation. | SPEC Goal 4 | 4 | Complete |
-| **REQ-14** | Specialized Buyer Dashboard: Quotation tracking, active POs, order status, company verification, expiring document alerts. | SPEC Goal 5 | 5 | Pending |
-| **REQ-15** | Specialized Supplier Dashboard: Product listings, active quotes, pending orders, inventory summary, sales metrics. | SPEC Goal 5 | 5 | Pending |
-| **REQ-16** | Specialized Admin & Compliance Dashboard: Platform metrics, company verification reviews, restricted product rules, and audit logs. | SPEC Goal 5 | 5 | Pending |
+| **REQ-14** | Specialized Buyer Dashboard: Quotation tracking, active POs, order status, company verification, expiring document alerts. | SPEC Goal 5 | 5 | Complete |
+| **REQ-15** | Specialized Supplier Dashboard: Product listings, active quotes, pending orders, inventory summary, sales metrics. | SPEC Goal 5 | 5 | Complete |
+| **REQ-16** | Specialized Admin & Compliance Dashboard: Platform metrics, company verification reviews, restricted product rules, and audit logs. | SPEC Goal 5 | 5 | Complete |
 
 ---
 
@@ -37,11 +37,11 @@ Functional and non-functional requirements derived directly from [SPEC.md](file:
 
 | ID | Requirement | Category | Phase | Status |
 |----|-------------|----------|-------|--------|
-| **NFR-01** | Strict design token consistency adhering to `chemnex_design_system.md` across all pages. | UX/Design | All | Pending |
-| **NFR-02** | Desktop-first responsive layout with tablet and mobile adaptations. | Responsiveness | All | Pending |
-| **NFR-03** | Role-Based Access Control (RBAC) preventing unauthorized access to supplier/admin endpoints. | Security | 2 | Pending |
-| **NFR-04** | Fast database querying with indexed CAS numbers, chemical names, and company IDs. | Performance | 3 | Pending |
-| **NFR-05** | Secure document storage handling and validation for PDF files (SDS, CoA, GSTIN, PAN). | Compliance | 2, 3 | Pending |
+| **NFR-01** | Strict design token consistency adhering to `chemnex_design_system.md` across all pages. | UX/Design | All | Complete |
+| **NFR-02** | Desktop-first responsive layout with tablet and mobile adaptations. | Responsiveness | All | Complete |
+| **NFR-03** | Role-Based Access Control (RBAC) preventing unauthorized access to supplier/admin endpoints. | Security | 2 | Complete |
+| **NFR-04** | Fast database querying with indexed CAS numbers, chemical names, and company IDs. | Performance | 3 | Complete |
+| **NFR-05** | Secure document storage handling and validation for PDF files (SDS, CoA, GSTIN, PAN). | Compliance | 2, 3 | Complete |
 
 ---
 

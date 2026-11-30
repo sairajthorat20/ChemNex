@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  chemnex-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chemnex-web-app
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://chemnex_admin:ChemNexSecure2026!@chemnex-postgres:5432/chemnex_db?schema=public
+      - NEXTAUTH_SECRET=chemnex-cloud-computing-jwt-secret-key-2026
+      - NEXTAUTH_URL=http://localhost:3000
+    depends_on:
+      chemnex-postgres:
+        condition: service_healthy
+    networks:
+      - chemnex-network
+
+  chemnex-postgres:
+    image: postgres:16-alpine
+    container_name: chemnex-postgres-db
+    restart: always
+    environment:
+      POSTGRES_USER: chemnex_admin
+      POSTGRES_PASSWORD: ChemNexSecure2026!
+      POSTGRES_DB: chemnex_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chemnex_admin -d chemnex_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chemnex-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  chemnex-network:
+    driver: bridge

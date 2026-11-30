@@ -6,19 +6,19 @@ updated: 2026-11-30T17:37:00+05:30
 
 # Roadmap — ChemNex B2B Chemical Marketplace
 
-> **Current Phase:** 1 - Foundation & Public Storefront
-> **Status:** planning
+> **Current Phase:** 5 - Complete
+> **Status:** completed
 
 ## Must-Haves (from SPEC)
 
-- [ ] Next.js 14/15 App Router project structure with TypeScript, Tailwind CSS, PostgreSQL, and Prisma ORM.
-- [ ] Complete multi-page design system implementing Midnight Black (`#0B0B0C`), Industrial Lime (`#C6F432`), and Slate Grey (`#475569`).
-- [ ] Functional public storefront (Homepage, Marketplace with search/filters, Chemical Product Details with SDS/CoA).
-- [ ] Dual-role authentication (Buyer vs Supplier) and KYC onboarding pipeline collecting Indian compliance data (GSTIN, PAN, licenses).
-- [ ] Admin & Compliance review queue with approval/rejection workflows and audit logging.
-- [ ] Dynamic purchase eligibility compliance state machine (`Eligible`, `Pending`, `Restricted`).
-- [ ] Commercial transaction lifecycle: RFQ submission, supplier quotation response, side-by-side quote comparison, Purchase Order issuance, tracking, and invoicing.
-- [ ] Enterprise role-gated dashboards for Buyers, Suppliers, and Admins across all 14 required screens.
+- [x] Next.js 14/15 App Router project structure with TypeScript, Tailwind CSS, PostgreSQL, and Prisma ORM.
+- [x] Complete multi-page design system implementing Midnight Black (`#0B0B0C`), Industrial Lime (`#C6F432`), and Slate Grey (`#475569`).
+- [x] Functional public storefront (Homepage, Marketplace with search/filters, Chemical Product Details with SDS/CoA).
+- [x] Dual-role authentication (Buyer vs Supplier) and KYC onboarding pipeline collecting Indian compliance data (GSTIN, PAN, licenses).
+- [x] Admin & Compliance review queue with approval/rejection workflows and audit logging.
+- [x] Dynamic purchase eligibility compliance state machine (`Eligible`, `Pending`, `Restricted`).
+- [x] Commercial transaction lifecycle: RFQ submission, supplier quotation response, side-by-side quote comparison, Purchase Order issuance, tracking, and invoicing.
+- [x] Enterprise role-gated dashboards for Buyers, Suppliers, and Admins across all 14 required screens.
 
 ---
 
@@ -72,14 +72,14 @@ updated: 2026-11-30T17:37:00+05:30
 ---
 
 ### Phase 5: Enterprise Dashboards, System Integration & Polish
-**Status:** ⬜ Not Started  
+**Status:** ✅ Complete  
 **Objective:** Finalize role-tailored dashboards for Buyers, Suppliers, and Admins; connect real-time KPIs, document expiry alerts, and audit logs; execute full end-to-end verification across all 14 screens.  
 **Depends on:** Phase 4  
 **Requirements:** REQ-14, REQ-15, REQ-16  
 
 **Plans:**
-- [ ] Plan 5.1: Complete Buyer, Supplier, and Admin dashboard views with live metrics and alerts
-- [ ] Plan 5.2: End-to-end integration testing, polish, responsive checks, and final UAT
+- [x] Plan 5.1: Complete Buyer, Supplier, and Admin dashboard views with live metrics and alerts
+- [x] Plan 5.2: Cloud Architecture documentation, Docker configuration, and end-to-end verification across all 14 screens
 
 ---
 
@@ -91,7 +91,7 @@ updated: 2026-11-30T17:37:00+05:30
 | 2. Auth, Onboarding & KYC | ✅ | 2/2 | 100% |
 | 3. Catalog & Compliance Engine | ✅ | 2/2 | 100% |
 | 4. Commercial Procurement | ✅ | 2/2 | 100% |
-| 5. Dashboards & Polish | ⬜ | 0/2 | — |
+| 5. Dashboards & Polish | ✅ | 2/2 | 100% |
 
 ---
 
