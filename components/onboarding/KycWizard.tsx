@@ -14,6 +14,12 @@ export const KycWizard: React.FC = () => {
   const [gstin, setGstin] = useState('27AABCD1928L1Z9');
   const [pan, setPan] = useState('AABCD1928L');
   const [address, setAddress] = useState('Plot M-14, MIDC Mahad Industrial Area');
+
+  const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+  const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+
+  const isGstinValid = GSTIN_REGEX.test(gstin);
+  const isPanValid = PAN_REGEX.test(pan);
   const [state, setState] = useState('Maharashtra');
   const [pincode, setPincode] = useState('402309');
   const [uploadedDocs, setUploadedDocs] = useState<string[]>([
@@ -179,29 +185,63 @@ export const KycWizard: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-bold text-primary">Goods &amp; Services Tax (GSTIN)</span>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-primary">Goods &amp; Services Tax (GSTIN)</span>
+                      <span className="text-[10px] text-slate-400 font-mono">{gstin.length}/15</span>
+                    </div>
                     <input
                       type="text"
                       value={gstin}
-                      onChange={(e) => setGstin(e.target.value.toUpperCase())}
+                      onChange={(e) => setGstin(e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, ''))}
                       placeholder="27AABCD1928L1Z9"
                       maxLength={15}
-                      className="rounded border border-outline px-3.5 py-2.5 text-xs font-mono font-bold text-primary focus:border-primary outline-none"
+                      className={`rounded border px-3.5 py-2.5 text-xs font-mono font-bold outline-none transition-colors ${
+                        isGstinValid
+                          ? 'border-emerald-500 bg-emerald-50/20 text-emerald-900 focus:border-emerald-600'
+                          : gstin.length > 0
+                          ? 'border-rose-400 bg-rose-50/20 text-rose-900 focus:border-rose-500'
+                          : 'border-outline bg-surface text-primary focus:border-primary'
+                      }`}
                     />
-                    <span className="text-[10px] text-emerald-700 font-medium">✓ Valid Indian GSTIN format</span>
+                    {isGstinValid ? (
+                      <span className="text-[10px] text-emerald-700 font-medium">
+                        ✓ Valid Indian GSTIN (State Code: {gstin.slice(0, 2)} • Entity Type: {gstin[5]})
+                      </span>
+                    ) : (
+                      <span className="text-[10px] text-rose-600 font-medium">
+                        ⚠ Must be 15 characters (e.g. 27AABCD1928L1Z9)
+                      </span>
+                    )}
                   </label>
 
                   <label className="flex flex-col gap-1.5">
-                    <span className="text-xs font-bold text-primary">Company PAN Card Number</span>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-primary">Company PAN Card Number</span>
+                      <span className="text-[10px] text-slate-400 font-mono">{pan.length}/10</span>
+                    </div>
                     <input
                       type="text"
                       value={pan}
-                      onChange={(e) => setPan(e.target.value.toUpperCase())}
+                      onChange={(e) => setPan(e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, ''))}
                       placeholder="AABCD1928L"
                       maxLength={10}
-                      className="rounded border border-outline px-3.5 py-2.5 text-xs font-mono font-bold text-primary focus:border-primary outline-none"
+                      className={`rounded border px-3.5 py-2.5 text-xs font-mono font-bold outline-none transition-colors ${
+                        isPanValid
+                          ? 'border-emerald-500 bg-emerald-50/20 text-emerald-900 focus:border-emerald-600'
+                          : pan.length > 0
+                          ? 'border-rose-400 bg-rose-50/20 text-rose-900 focus:border-rose-500'
+                          : 'border-outline bg-surface text-primary focus:border-primary'
+                      }`}
                     />
-                    <span className="text-[10px] text-emerald-700 font-medium">✓ NSDL Corporate Match</span>
+                    {isPanValid ? (
+                      <span className="text-[10px] text-emerald-700 font-medium">
+                        ✓ Valid Corporate PAN (NSDL Compliant)
+                      </span>
+                    ) : (
+                      <span className="text-[10px] text-rose-600 font-medium">
+                        ⚠ Must be 5 letters, 4 digits, 1 letter (e.g. AABCD1928L)
+                      </span>
+                    )}
                   </label>
 
                   <label className="flex flex-col gap-1.5 sm:col-span-2">
@@ -239,7 +279,13 @@ export const KycWizard: React.FC = () => {
                   <Button variant="outline" size="md" onClick={() => setCurrentStep(1)}>
                     ← Back
                   </Button>
-                  <Button variant="primary" size="md" onClick={() => setCurrentStep(3)} className="font-bold">
+                  <Button
+                    variant="primary"
+                    size="md"
+                    onClick={() => setCurrentStep(3)}
+                    disabled={!isGstinValid || !isPanValid}
+                    className="font-bold disabled:opacity-50"
+                  >
                     Next: Upload Licenses Vault →
                   </Button>
                 </div>
