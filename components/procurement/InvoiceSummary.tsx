@@ -1,0 +1,208 @@
+'use client';
+
+import React from 'react';
+import Button from '@/components/ui/Button';
+
+export const InvoiceSummary: React.FC = () => {
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* Left (7 Cols): Tax Invoice Breakdown */}
+      <section className="lg:col-span-7 bg-surface border border-outline rounded-lg p-6 space-y-5">
+        <div className="flex items-center justify-between border-b border-outline pb-3">
+          <div>
+            <span className="text-[10px] font-mono uppercase text-secondary font-bold">
+              Commercial Settlement Record
+            </span>
+            <h2 className="text-base font-bold text-primary">
+              GST Tax Invoice Summary
+            </h2>
+          </div>
+          <span className="font-mono text-xs bg-surface-container px-2.5 py-1 rounded text-primary font-bold">
+            INV-ASC-2026-8841
+          </span>
+        </div>
+
+        {/* Corporate GST Tax Entities */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pb-3 border-b border-outline">
+          <div className="space-y-1">
+            <span className="text-secondary font-bold uppercase tracking-wider text-[10px] block">
+              Supplier (Consignor)
+            </span>
+            <span className="font-bold text-primary block text-sm">
+              Aarti Specialty Chemicals Ltd.
+            </span>
+            <span className="font-mono text-secondary block">
+              GSTIN: 24AAACA4129B1Z8 (State 24 - Gujarat)
+            </span>
+            <span className="text-secondary block">
+              Plot 42, GIDC Industrial Estate, Bharuch 392015
+            </span>
+          </div>
+
+          <div className="space-y-1">
+            <span className="text-secondary font-bold uppercase tracking-wider text-[10px] block">
+              Buyer (Consignee)
+            </span>
+            <span className="font-bold text-primary block text-sm">
+              Bharat Formulations Pvt. Ltd.
+            </span>
+            <span className="font-mono text-secondary block">
+              GSTIN: 27AAACB8492K1Z3 (State 27 - Maharashtra)
+            </span>
+            <span className="text-secondary block">
+              Plot E-18, MIDC Tarapur, Palghar 401506
+            </span>
+          </div>
+        </div>
+
+        {/* Line Items Table */}
+        <div className="space-y-2.5 text-xs">
+          <div className="flex justify-between py-1 border-b border-outline/40">
+            <div>
+              <span className="font-bold text-primary block">
+                Refined Glycerin USP 99.7% (Vegetable Origin)
+              </span>
+              <span className="text-[11px] text-secondary font-mono">
+                HSN 29054500 • 4,000 KG × ₹115.00 / KG
+              </span>
+            </div>
+            <span className="font-mono font-bold text-primary text-sm">
+              ₹4,60,000.00
+            </span>
+          </div>
+
+          <div className="flex justify-between py-1 border-b border-outline/40">
+            <div>
+              <span className="font-medium text-primary block">
+                Chemical Freight &amp; Tanker Insurance
+              </span>
+              <span className="text-[11px] text-secondary">
+                CIF Delivery to Tarapur MIDC (Included in agreed bid)
+              </span>
+            </div>
+            <span className="font-mono text-emerald-700 font-bold">
+              ₹0.00 (CIF Included)
+            </span>
+          </div>
+
+          <div className="flex justify-between py-1 border-b border-outline/40 text-secondary">
+            <div>
+              <span className="block font-medium">Inter-State Integrated GST (IGST @ 18%)</span>
+              <span className="text-[10px] text-slate-400">
+                Supply: Gujarat (24) → Maharashtra (27)
+              </span>
+            </div>
+            <span className="font-mono font-bold text-primary">
+              ₹82,800.00
+            </span>
+          </div>
+
+          {/* Grand Total */}
+          <div className="flex justify-between items-center pt-3 border-t-2 border-primary text-sm font-black text-primary">
+            <div>
+              <span className="block">Total Landed Invoice Amount</span>
+              <span className="text-[11px] text-secondary font-normal">
+                Payment Terms: 30 Days Net • Due on 27-Dec-2026
+              </span>
+            </div>
+            <span className="font-mono text-xl text-primary font-black">
+              ₹5,42,800.00
+            </span>
+          </div>
+        </div>
+
+        {/* Download Actions */}
+        <div className="pt-3 border-t border-outline flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => alert('Generating official Tax Invoice INV-ASC-2026-8841 PDF')}
+            className="text-xs font-bold"
+          >
+            📄 Download Tax Invoice PDF
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => alert('Downloading Purchase Order PO-2026-4812 signed copy')}
+            className="text-xs font-bold"
+          >
+            📋 Download Purchase Order (PO)
+          </Button>
+        </div>
+      </section>
+
+      {/* Right (5 Cols): Carrier & Vehicle Telemetry */}
+      <aside className="lg:col-span-5 bg-surface border border-outline rounded-lg p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-outline pb-3">
+          <h2 className="text-base font-bold text-primary uppercase font-mono tracking-wider">
+            Carrier &amp; Fleet Logistics
+          </h2>
+          <span className="text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded font-mono font-bold">
+            e-Way Verified
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 text-xs">
+          <div className="p-3 bg-surface-container-low rounded border border-outline">
+            <span className="text-secondary text-[10px] font-bold uppercase block">
+              Logistics Fleet
+            </span>
+            <span className="font-bold text-primary mt-0.5 block">
+              V-Trans Chemical Logistics
+            </span>
+            <span className="text-[10px] text-slate-400">Hazmat Certified</span>
+          </div>
+
+          <div className="p-3 bg-surface-container-low rounded border border-outline">
+            <span className="text-secondary text-[10px] font-bold uppercase block">
+              Transport Vehicle No.
+            </span>
+            <span className="font-mono font-bold text-primary mt-0.5 block">
+              GJ-16-AV-4920
+            </span>
+            <span className="text-[10px] text-slate-400">GPS Tracker Active</span>
+          </div>
+
+          <div className="p-3 bg-surface-container-low rounded border border-outline">
+            <span className="text-secondary text-[10px] font-bold uppercase block">
+              e-Way Bill Reference
+            </span>
+            <span className="font-mono font-bold text-primary mt-0.5 block">
+              2819 4401 9921
+            </span>
+            <span className="text-[10px] text-emerald-700">Valid till 02-Dec</span>
+          </div>
+
+          <div className="p-3 bg-surface-container-low rounded border border-outline">
+            <span className="text-secondary text-[10px] font-bold uppercase block">
+              Consignment Packaging
+            </span>
+            <span className="font-bold text-primary mt-0.5 block">
+              20 × 200L HDPE Drums
+            </span>
+            <span className="text-[10px] text-slate-400">Tare WT: 4,420 KG</span>
+          </div>
+        </div>
+
+        {/* Driver Contact & Emergency Response Info */}
+        <div className="p-3 bg-slate-900 text-white rounded text-xs space-y-1.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] text-accent font-mono font-bold">Driver on Duty:</span>
+            <span className="font-mono">Mohammad Aslam</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] text-slate-400 font-mono">Emergency TREMCARD:</span>
+            <span className="font-mono text-emerald-400">TC-2026-GLYC-09</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] text-slate-400 font-mono">24/7 Logistics Desk:</span>
+            <span className="font-mono text-white">+91 22 6820 4400</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  );
+};
+
+export default InvoiceSummary;
