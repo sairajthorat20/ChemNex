@@ -23,10 +23,10 @@ Functional and non-functional requirements derived directly from [SPEC.md](file:
 | **REQ-07** | Chemical Catalog management for Suppliers: Add/Edit Chemical wizard with CAS number, grade, purity, MOQ, inventory, and SDS/CoA uploads. | SPEC Goal 3 | 3 | Complete |
 | **REQ-08** | Chemical faceted discovery engine (filtering by CAS number, category, grade, purity, supplier location, and availability). | SPEC Goal 3 | 3 | Complete |
 | **REQ-09** | Dynamic Regulatory Compliance Engine verifying Buyer license validity against chemical hazard classifications (`Eligible`, `Pending`, `Restricted`). | SPEC Goal 3 | 3 | Complete |
-| **REQ-10** | Request for Quotation (RFQ) workflow allowing verified Buyers to submit procurement requests with target volumes and delivery terms. | SPEC Goal 4 | 4 | Pending |
-| **REQ-11** | Supplier Quotation response interface allowing suppliers to submit unit price, tiered MOQ pricing, validity date, and lead time. | SPEC Goal 4 | 4 | Pending |
-| **REQ-12** | Side-by-side Quotation comparison view and Purchase Order (PO) generation. | SPEC Goal 4 | 4 | Pending |
-| **REQ-13** | Order lifecycle management with multi-stage shipment tracking timeline and commercial invoice generation. | SPEC Goal 4 | 4 | Pending |
+| **REQ-10** | Request for Quotation (RFQ) workflow allowing verified Buyers to submit procurement requests with target volumes and delivery terms. | SPEC Goal 4 | 4 | Complete |
+| **REQ-11** | Supplier Quotation response interface allowing suppliers to submit unit price, tiered MOQ pricing, validity date, and lead time. | SPEC Goal 4 | 4 | Complete |
+| **REQ-12** | Side-by-side Quotation comparison view and Purchase Order (PO) generation. | SPEC Goal 4 | 4 | Complete |
+| **REQ-13** | Order lifecycle management with multi-stage shipment tracking timeline and commercial invoice generation. | SPEC Goal 4 | 4 | Complete |
 | **REQ-14** | Specialized Buyer Dashboard: Quotation tracking, active POs, order status, company verification, expiring document alerts. | SPEC Goal 5 | 5 | Pending |
 | **REQ-15** | Specialized Supplier Dashboard: Product listings, active quotes, pending orders, inventory summary, sales metrics. | SPEC Goal 5 | 5 | Pending |
 | **REQ-16** | Specialized Admin & Compliance Dashboard: Platform metrics, company verification reviews, restricted product rules, and audit logs. | SPEC Goal 5 | 5 | Pending |

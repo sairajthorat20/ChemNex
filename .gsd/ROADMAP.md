@@ -60,14 +60,14 @@ updated: 2026-11-30T17:37:00+05:30
 ---
 
 ### Phase 4: Commercial Procurement Engine (RFQ & Orders)
-**Status:** ⬜ Not Started  
+**Status:** ✅ Complete  
 **Objective:** Deliver B2B procurement workflow: RFQ creation, supplier quotation bidding, multi-supplier quote comparison matrix, Purchase Order generation, shipment tracking timeline, and invoice views.  
 **Depends on:** Phase 3  
 **Requirements:** REQ-10, REQ-11, REQ-12, REQ-13  
 
 **Plans:**
-- [ ] Plan 4.1: RFQ submission flow, supplier quotation bidding, and quote comparison matrix
-- [ ] Plan 4.2: Purchase Order issuance, shipment tracking timeline, and invoice generation
+- [x] Plan 4.1: RFQ submission flow, supplier quotation bidding, and quote comparison matrix
+- [x] Plan 4.2: Purchase Order issuance, shipment tracking timeline, and invoice generation
 
 ---
 
@@ -90,7 +90,7 @@ updated: 2026-11-30T17:37:00+05:30
 | 1. Foundation & Public Storefront | ✅ | 2/2 | 100% |
 | 2. Auth, Onboarding & KYC | ✅ | 2/2 | 100% |
 | 3. Catalog & Compliance Engine | ✅ | 2/2 | 100% |
-| 4. Commercial Procurement | ⬜ | 0/2 | — |
+| 4. Commercial Procurement | ✅ | 2/2 | 100% |
 | 5. Dashboards & Polish | ⬜ | 0/2 | — |
 
 ---
