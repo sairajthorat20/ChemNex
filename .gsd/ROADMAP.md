@@ -6,8 +6,8 @@ updated: 2026-11-30T17:37:00+05:30
 
 # Roadmap — ChemNex B2B Chemical Marketplace
 
-> **Current Phase:** 5 - Complete
-> **Status:** completed
+> **Current Phase:** 6 - Code Quality, Security Hardening & CodeRabbit Bug Fixes
+> **Status:** ready for execution
 
 ## Must-Haves (from SPEC)
 
@@ -19,6 +19,10 @@ updated: 2026-11-30T17:37:00+05:30
 - [x] Dynamic purchase eligibility compliance state machine (`Eligible`, `Pending`, `Restricted`).
 - [x] Commercial transaction lifecycle: RFQ submission, supplier quotation response, side-by-side quote comparison, Purchase Order issuance, tracking, and invoicing.
 - [x] Enterprise role-gated dashboards for Buyers, Suppliers, and Admins across all 14 required screens.
+- [ ] CodeRabbit automated code review, security sanitization, and edge-case fixes.
+- [ ] Live PostgreSQL database seeding script and real full-stack Next.js API route handlers.
+- [ ] AWS Cloud infrastructure integration (Amazon RDS PostgreSQL & Amazon S3 document storage).
+- [ ] GitHub Actions CI/CD workflow and production deployment on Vercel (`bom1` Mumbai region).
 
 ---
 
@@ -83,6 +87,48 @@ updated: 2026-11-30T17:37:00+05:30
 
 ---
 
+### Phase 6: Code Quality, Security Hardening & CodeRabbit Bug Fixes
+**Status:** ⬜ Ready for Execution  
+**Objective:** Systematic CodeRabbit code audit, input sanitization, error boundaries, and edge-case fixes across auth, statutory forms, and regulatory calculation formulas.  
+**Depends on:** Phase 5  
+
+**Plans:**
+- [ ] Plan 6.1: CodeRabbit static audit, input sanitization, and global error boundaries
+
+---
+
+### Phase 7: Live Database Layer & Full-Stack API Integration
+**Status:** ⬜ Planned  
+**Objective:** Replace in-memory mock data with real Prisma PostgreSQL database queries, transactional database seeds, and Next.js Route Handlers.  
+**Depends on:** Phase 6  
+
+**Plans:**
+- [ ] Plan 7.1: Live database seed script & connection pooling
+- [ ] Plan 7.2: Full-stack Next.js API route handlers for Chemicals, RFQs, Quotes, and Orders
+
+---
+
+### Phase 8: Amazon Web Services (AWS) Cloud Integration
+**Status:** ⬜ Planned  
+**Objective:** Connect live Amazon RDS PostgreSQL database and configure Amazon S3 for Safety Data Sheet (SDS) and statutory compliance document storage with presigned URLs.  
+**Depends on:** Phase 7  
+
+**Plans:**
+- [ ] Plan 8.1: AWS RDS PostgreSQL & Amazon S3 document storage client
+
+---
+
+### Phase 9: GitHub CI/CD Pipeline & Vercel Production Deployment
+**Status:** ⬜ Planned  
+**Objective:** Configure GitHub Actions with automated CodeRabbit code reviews, set up Vercel edge deployment in the Mumbai region (`bom1`), and author the comprehensive deployment guide.  
+**Depends on:** Phase 8  
+
+**Plans:**
+- [ ] Plan 9.1: GitHub repository setup, CI/CD actions & CodeRabbit configuration
+- [ ] Plan 9.2: Vercel deployment configuration & live domain publication
+
+---
+
 ## Progress Summary
 
 | Phase | Status | Plans | Complete |
@@ -92,6 +138,10 @@ updated: 2026-11-30T17:37:00+05:30
 | 3. Catalog & Compliance Engine | ✅ | 2/2 | 100% |
 | 4. Commercial Procurement | ✅ | 2/2 | 100% |
 | 5. Dashboards & Polish | ✅ | 2/2 | 100% |
+| 6. CodeRabbit Review & Bug Fixes | ⬜ | 0/1 | 0% |
+| 7. Live Database & API Layer | ⬜ | 0/2 | 0% |
+| 8. AWS Cloud Infrastructure | ⬜ | 0/1 | 0% |
+| 9. GitHub CI/CD & Vercel Deploy | ⬜ | 0/2 | 0% |
 
 ---
 
