@@ -17,9 +17,9 @@ Functional and non-functional requirements derived directly from [SPEC.md](file:
 | **REQ-01** | Next.js App Router project scaffolding with TypeScript, Tailwind CSS, PostgreSQL schema, and Prisma ORM client. | SPEC Goal 1 | 1 | Complete |
 | **REQ-02** | Reusable UI design system component library (Navigation, Buttons, Badges, Tables, Cards, Modals, Forms) implementing ChemNex Industrial theme (`#0B0B0C`, `#FFFFFF`, `#C6F432`, `#475569`). | SPEC Goal 1 | 1 | Complete |
 | **REQ-03** | Public Storefront routes: Homepage, Marketplace with search/filter, and Product Details with CAS & SDS/CoA views. | SPEC Goal 1, 3 | 1 | Complete |
-| **REQ-04** | Authentication system (Email/Password + Session management) supporting Buyer and Supplier personas. | SPEC Goal 2 | 2 | Pending |
-| **REQ-05** | Company KYC Onboarding wizard collecting GSTIN, PAN, Registered Address, Business Type, and statutory documents. | SPEC Goal 2 | 2 | Pending |
-| **REQ-06** | Company verification state management (Unverified, Pending Review, Verified, Rejected, Suspended) with document review queue for Admins. | SPEC Goal 2, 5 | 2 | Pending |
+| **REQ-04** | Authentication system (Email/Password + Session management) supporting Buyer and Supplier personas. | SPEC Goal 2 | 2 | Complete |
+| **REQ-05** | Company KYC Onboarding wizard collecting GSTIN, PAN, Registered Address, Business Type, and statutory documents. | SPEC Goal 2 | 2 | Complete |
+| **REQ-06** | Company verification state management (Unverified, Pending Review, Verified, Rejected, Suspended) with document review queue for Admins. | SPEC Goal 2, 5 | 2 | Complete |
 | **REQ-07** | Chemical Catalog management for Suppliers: Add/Edit Chemical wizard with CAS number, grade, purity, MOQ, inventory, and SDS/CoA uploads. | SPEC Goal 3 | 3 | Pending |
 | **REQ-08** | Chemical faceted discovery engine (filtering by CAS number, category, grade, purity, supplier location, and availability). | SPEC Goal 3 | 3 | Pending |
 | **REQ-09** | Dynamic Regulatory Compliance Engine verifying Buyer license validity against chemical hazard classifications (`Eligible`, `Pending`, `Restricted`). | SPEC Goal 3 | 3 | Pending |

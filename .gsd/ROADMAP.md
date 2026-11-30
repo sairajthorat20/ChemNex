@@ -36,14 +36,14 @@ updated: 2026-11-30T17:37:00+05:30
 ---
 
 ### Phase 2: Multi-Role Auth, Onboarding & Corporate KYC
-**Status:** ⬜ Not Started  
+**Status:** ✅ Complete  
 **Objective:** Implement session-based authentication, user role partitioning (Buyer, Supplier, Admin), multi-step corporate KYC onboarding wizard, and Admin document verification queue.  
 **Depends on:** Phase 1  
 **Requirements:** REQ-04, REQ-05, REQ-06  
 
 **Plans:**
-- [ ] Plan 2.1: Authentication system (Login, Registration, Forgot Password) & RBAC session handling
-- [ ] Plan 2.2: Corporate KYC onboarding wizard (GSTIN/PAN/License upload) & Admin verification management
+- [x] Plan 2.1: Authentication system (Login, Registration, Forgot Password) & RBAC session handling
+- [x] Plan 2.2: Corporate KYC onboarding wizard (GSTIN/PAN/License upload) & Admin verification management
 
 ---
 
@@ -88,7 +88,7 @@ updated: 2026-11-30T17:37:00+05:30
 | Phase | Status | Plans | Complete |
 |-------|--------|-------|----------|
 | 1. Foundation & Public Storefront | ✅ | 2/2 | 100% |
-| 2. Auth, Onboarding & KYC | ⬜ | 0/2 | — |
+| 2. Auth, Onboarding & KYC | ✅ | 2/2 | 100% |
 | 3. Catalog & Compliance Engine | ⬜ | 0/2 | — |
 | 4. Commercial Procurement | ⬜ | 0/2 | — |
 | 5. Dashboards & Polish | ⬜ | 0/2 | — |
