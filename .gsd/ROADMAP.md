@@ -48,14 +48,14 @@ updated: 2026-11-30T17:37:00+05:30
 ---
 
 ### Phase 3: Chemical Catalog & Regulatory Compliance Engine
-**Status:** ⬜ Not Started  
+**Status:** ✅ Complete  
 **Objective:** Build supplier chemical listing management (Add Chemical wizard with CAS specifications), faceted catalog search, and dynamic regulatory purchase eligibility engine (`Eligible`, `Pending`, `Restricted`).  
 **Depends on:** Phase 2  
 **Requirements:** REQ-07, REQ-08, REQ-09  
 
 **Plans:**
-- [ ] Plan 3.1: Chemical catalog data models, supplier listing wizard, and document uploads (SDS/CoA)
-- [ ] Plan 3.2: Regulatory compliance engine & purchase eligibility checker for restricted chemicals
+- [x] Plan 3.1: Chemical catalog data models, supplier listing wizard, and document uploads (SDS/CoA)
+- [x] Plan 3.2: Regulatory compliance engine & purchase eligibility checker for restricted chemicals
 
 ---
 
@@ -89,7 +89,7 @@ updated: 2026-11-30T17:37:00+05:30
 |-------|--------|-------|----------|
 | 1. Foundation & Public Storefront | ✅ | 2/2 | 100% |
 | 2. Auth, Onboarding & KYC | ✅ | 2/2 | 100% |
-| 3. Catalog & Compliance Engine | ⬜ | 0/2 | — |
+| 3. Catalog & Compliance Engine | ✅ | 2/2 | 100% |
 | 4. Commercial Procurement | ⬜ | 0/2 | — |
 | 5. Dashboards & Polish | ⬜ | 0/2 | — |
 
