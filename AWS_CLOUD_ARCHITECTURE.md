@@ -157,7 +157,53 @@ This boots:
 
 ---
 
-## 8. Faculty Viva & Evaluation Q&A Cheat Sheet
+## 8. AWS Managed Services Provisioning Guide
+
+### 8.1 Amazon RDS PostgreSQL (Production Database)
+1. **Engine:** PostgreSQL 16.3-R1.
+2. **Instance Class:** `db.t4g.medium` (Multi-AZ Deployment for Automatic Failover).
+3. **VPC & Subnet Group:** Minimum 2 subnets across `ap-south-1a` and `ap-south-1b`.
+4. **Security Group Inbound Rule:**
+   - Type: `PostgreSQL` (Port 5432)
+   - Source: `sg-chemnex-apprunner` (Only container application instances can connect).
+5. **Connection String Format:**
+   ```
+   postgresql://chemnex_admin:<PASSWORD>@chemnex-rds.c123456789.ap-south-1.rds.amazonaws.com:5432/chemnex_prod?sslmode=require&connection_limit=10
+   ```
+
+### 8.2 Amazon S3 Bucket & CORS Configuration (Document Vault)
+1. **Bucket Name:** `chemnex-regulatory-vault-mumbai` (`ap-south-1`).
+2. **Default Encryption:** Server-Side Encryption with Amazon S3 managed keys (SSE-S3 / AES-256).
+3. **Block Public Access:** `ON` (All access restricted to signed URLs).
+4. **CORS Configuration (Enabling Direct Browser Presigned Uploads):**
+   ```json
+   [
+     {
+       "AllowedHeaders": ["*"],
+       "AllowedMethods": ["PUT", "POST", "GET"],
+       "AllowedOrigins": ["http://localhost:3000", "https://*.vercel.app"],
+       "ExposeHeaders": ["ETag"],
+       "MaxAgeSeconds": 3000
+     }
+   ]
+   ```
+5. **IAM Least-Privilege Policy for ChemNex Application:**
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Effect": "Allow",
+         "Action": ["s3:PutObject", "s3:GetObject"],
+         "Resource": "arn:aws:s3:::chemnex-regulatory-vault-mumbai/*"
+       }
+     ]
+   }
+   ```
+
+---
+
+## 9. Faculty Viva & Evaluation Q&A Cheat Sheet
 
 ### Q1: Why did you choose AWS App Runner / ECS instead of standard EC2 virtual machines?
 **Answer:** EC2 requires manual OS patching, security hardening, manual autoscaling group configuration, and load balancer setup. AWS App Runner is a PaaS container service that handles deployment pipelines, TLS certificate provisioning, health checks, and instant autoscaling automatically. This aligns with modern Cloud-Native and 12-Factor App design principles.
