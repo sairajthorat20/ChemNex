@@ -1,0 +1,274 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  BUYER
+  SUPPLIER
+  ADMIN
+}
+
+enum CompanyStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
+  REJECTED
+  SUSPENDED
+}
+
+enum DocumentType {
+  GSTIN_CERTIFICATE
+  PAN_CARD
+  POLLUTION_NOC
+  DRUG_LICENSE
+  EXPLOSIVE_PERMIT
+  SAFETY_DATA_SHEET
+  CERTIFICATE_OF_ANALYSIS
+  INCORPORATION_CERTIFICATE
+}
+
+enum DocumentStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  EXPIRED
+}
+
+enum HazardClass {
+  NON_HAZARDOUS
+  FLAMMABLE
+  CORROSIVE
+  TOXIC
+  OXIDIZING
+  EXPLOSIVE
+}
+
+enum PurchaseEligibility {
+  ELIGIBLE
+  PENDING
+  RESTRICTED
+}
+
+enum RfqStatus {
+  OPEN
+  QUOTED
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum QuoteStatus {
+  SUBMITTED
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+enum OrderStatus {
+  ISSUED
+  CONFIRMED
+  IN_PRODUCTION
+  DISPATCHED
+  IN_TRANSIT
+  DELIVERED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  passwordHash String
+  name         String
+  role         Role          @default(BUYER)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  company      Company?
+  rfqs         Rfq[]
+  orders       Order[]
+  auditLogs    AuditLog[]
+
+  @@index([email])
+}
+
+model Company {
+  id              String        @id @default(cuid())
+  userId          String        @unique
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name            String
+  businessType    String        // Manufacturer, Distributor, Trader
+  industryType    String        // Pharma, Cosmetics, Paints, etc.
+  gstin           String?       @unique
+  pan             String?
+  address         String?
+  city            String?
+  state           String?
+  country         String        @default("India")
+  postalCode      String?
+  status          CompanyStatus @default(PENDING)
+  verificationNote String?
+  verifiedAt      DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  chemicals       Chemical[]
+  documents       Document[]
+  quotations      Quotation[]
+
+  @@index([gstin])
+  @@index([status])
+}
+
+model Document {
+  id          String         @id @default(cuid())
+  companyId   String
+  company     Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  type        DocumentType
+  name        String
+  fileUrl     String
+  fileSize    Int?
+  expiryDate  DateTime?
+  status      DocumentStatus @default(PENDING)
+  reviewNote  String?
+  reviewedAt  DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([companyId])
+  @@index([status])
+}
+
+model Chemical {
+  id               String              @id @default(cuid())
+  supplierId       String
+  supplier         Company             @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  name             String
+  casNumber        String
+  iupacName        String?
+  category         String              // Acid, Alcohol, Polymer, Solvent, Surfactant, Pigment
+  grade            String              // Technical, USP, Food, Reagent, Cosmetic
+  purity           Float               // e.g. 99.5
+  moq              Float               // Minimum Order Quantity in metric units
+  moqUnit          String              @default("kg") // kg, MT, Liters, Barrels
+  unitPrice        Float               // Indicative price in INR
+  currency         String              @default("INR")
+  stockQuantity    Float               @default(0)
+  leadTimeDays     Int                 @default(7)
+  originLocation   String?
+  hazardClass      HazardClass         @default(NON_HAZARDOUS)
+  unNumber         String?
+  packagingType    String?             // 25kg Bags, 200L Drums, ISO Tanks
+  sdsUrl           String?
+  coaUrl           String?
+  requiresLicense  Boolean             @default(false)
+  requiredDocType  DocumentType?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  rfqs             Rfq[]
+
+  @@index([casNumber])
+  @@index([category])
+  @@index([name])
+}
+
+model Rfq {
+  id               String       @id @default(cuid())
+  buyerId          String
+  buyer            User         @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  chemicalId       String
+  chemical         Chemical     @relation(fields: [chemicalId], references: [id], onDelete: Restrict)
+  quantity         Float
+  unit             String       @default("kg")
+  targetPrice      Float?
+  deliveryPincode  String
+  requiredByDate   DateTime
+  notes            String?
+  status           RfqStatus    @default(OPEN)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  quotations       Quotation[]
+  orders           Order[]
+
+  @@index([buyerId])
+  @@index([chemicalId])
+}
+
+model Quotation {
+  id              String       @id @default(cuid())
+  rfqId           String
+  rfq             Rfq          @relation(fields: [rfqId], references: [id], onDelete: Cascade)
+  supplierId      String
+  supplier        Company      @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  unitPrice       Float
+  currency        String       @default("INR")
+  validUntil      DateTime
+  leadTimeDays    Int
+  paymentTerms    String?      // Net 30, Advance, LC
+  deliveryTerms   String?      // Ex-Works, CIF, FOB
+  notes           String?
+  status          QuoteStatus  @default(SUBMITTED)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  order           Order?
+
+  @@index([rfqId])
+  @@index([supplierId])
+}
+
+model Order {
+  id              String       @id @default(cuid())
+  orderNumber     String       @unique
+  buyerId         String
+  buyer           User         @relation(fields: [buyerId], references: [id], onDelete: Restrict)
+  rfqId           String
+  rfq             Rfq          @relation(fields: [rfqId], references: [id], onDelete: Restrict)
+  quotationId     String       @unique
+  quotation       Quotation    @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  totalAmount     Float
+  currency        String       @default("INR")
+  status          OrderStatus  @default(ISSUED)
+  poDocumentUrl   String?
+  invoiceUrl      String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  shipment        Shipment?
+
+  @@index([buyerId])
+  @@index([orderNumber])
+}
+
+model Shipment {
+  id             String      @id @default(cuid())
+  orderId        String      @unique
+  order          Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  carrier        String
+  trackingNumber String
+  dispatchDate   DateTime?
+  estimatedDelivery DateTime?
+  actualDelivery DateTime?
+  currentStatus  String      @default("Manifest Created")
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String
+  metadata  String?  // JSON formatted details
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+}
