@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Button from '@/components/ui/Button';
+import { showToast } from '@/components/ui/Toast';
 
 export const InvoiceSummary: React.FC = () => {
   return (
@@ -116,7 +117,7 @@ export const InvoiceSummary: React.FC = () => {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => alert('Generating official Tax Invoice INV-ASC-2026-8841 PDF')}
+            onClick={() => showToast('Generating official Tax Invoice INV-ASC-2026-8841 PDF...', 'success', 'Tax Invoice')}
             className="text-xs font-bold"
           >
             📄 Download Tax Invoice PDF
@@ -124,7 +125,7 @@ export const InvoiceSummary: React.FC = () => {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => alert('Downloading Purchase Order PO-2026-4812 signed copy')}
+            onClick={() => showToast('Downloading Purchase Order PO-2026-4812 signed copy...', 'info', 'Purchase Order')}
             className="text-xs font-bold"
           >
             📋 Download Purchase Order (PO)

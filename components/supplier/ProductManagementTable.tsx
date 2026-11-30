@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Badge from '@/components/ui/Badge';
 import { sampleChemicals, ChemicalProduct } from '@/lib/mock-data';
+import { showToast } from '@/components/ui/Toast';
 
 export const ProductManagementTable: React.FC = () => {
   const [chemicals, setChemicals] = useState<ChemicalProduct[]>(sampleChemicals);
@@ -123,7 +124,7 @@ export const ProductManagementTable: React.FC = () => {
                       View
                     </Link>
                     <button
-                      onClick={() => alert(`Opening inventory update modal for ${chem.name}`)}
+                      onClick={() => showToast(`Opening inventory editor for ${chem.name}...`, 'info', 'Inventory')}
                       className="text-xs text-secondary hover:text-primary"
                     >
                       Update

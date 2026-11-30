@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Badge from '@/components/ui/Badge';
 import { sampleChemicals } from '@/lib/mock-data';
+import { showToast } from '@/components/ui/Toast';
 
 export const SupplierDashboardView: React.FC = () => {
   return (
@@ -145,7 +146,7 @@ export const SupplierDashboardView: React.FC = () => {
               <p className="font-bold text-primary">Sodium Lauryl Sulfate Needles</p>
               <p className="text-[11px] text-secondary">Hindustan Personal Care • 6,000 KG (Silvassa)</p>
               <button
-                onClick={() => alert('Opening quotation proposal form for RFQ-9928')}
+                onClick={() => showToast('Opening quotation proposal form for RFQ-9928...', 'info', 'Supplier RFQ')}
                 className="mt-1 w-full bg-accent text-primary text-xs font-bold py-1.5 rounded uppercase"
               >
                 Submit Quote Proposal →

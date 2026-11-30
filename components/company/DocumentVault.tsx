@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
+import { showToast } from '@/components/ui/Toast';
 
 interface DocumentRecord {
   id: string;
@@ -194,7 +195,7 @@ export const DocumentVault: React.FC = () => {
                   </td>
                   <td className="px-4 py-3.5 text-right space-x-2">
                     <button
-                      onClick={() => alert(`Opening digital copy for ${doc.name}`)}
+                      onClick={() => showToast(`Opening statutory vault copy: ${doc.name}`, 'info', 'Document Vault')}
                       className="text-xs font-bold text-primary hover:text-accent underline"
                     >
                       View PDF

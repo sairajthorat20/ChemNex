@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { sampleChemicals } from '@/lib/mock-data';
 import PurchaseEligibilityBox from '@/components/compliance/PurchaseEligibilityBox';
+import { showToast } from '@/components/ui/Toast';
 
 interface PageProps {
   params: {
@@ -143,7 +144,7 @@ export default function ChemicalDetailPage({ params }: PageProps) {
                     </div>
                   </div>
                   <button
-                    onClick={() => alert(`Downloading official SDS for CAS ${chemical.casNumber}`)}
+                    onClick={() => showToast(`Downloading official SDS for CAS ${chemical.casNumber}...`, 'info', 'SDS Download')}
                     className="text-xs bg-surface border border-outline px-3 py-1.5 rounded font-bold hover:bg-surface-container"
                   >
                     Download PDF
@@ -159,7 +160,7 @@ export default function ChemicalDetailPage({ params }: PageProps) {
                     </div>
                   </div>
                   <button
-                    onClick={() => alert(`Downloading verified manufacturer CoA for ${chemical.name}`)}
+                    onClick={() => showToast(`Downloading verified manufacturer CoA for ${chemical.name}...`, 'info', 'CoA Download')}
                     className="text-xs bg-surface border border-outline px-3 py-1.5 rounded font-bold hover:bg-surface-container"
                   >
                     Download CoA
