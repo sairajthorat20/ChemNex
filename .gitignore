@@ -23,7 +23,10 @@ yarn-debug.log*
 yarn-error.log*
 
 # Local Env Files
+.env
 .env*.local
+.env.local
+
 
 # Typescript
 *.tsbuildinfo
