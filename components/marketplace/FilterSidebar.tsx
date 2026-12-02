@@ -48,7 +48,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </h3>
         <button
           onClick={onReset}
-          className="text-xs text-secondary hover:text-accent font-semibold transition-colors"
+          className="text-xs text-secondary hover:text-primary hover:underline font-semibold transition-colors"
         >
           Reset All
         </button>

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 
 export const HeroSection: React.FC = () => {
   return (
@@ -25,14 +26,14 @@ export const HeroSection: React.FC = () => {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href="/marketplace"
-              className="inline-flex items-center gap-2 bg-accent text-primary px-6 py-3.5 rounded font-bold hover:bg-[#b5e227] transition-all shadow-md"
+              className="inline-flex items-center gap-2 bg-accent text-primary px-6 py-3.5 rounded-lg font-bold hover:bg-[#b5e227] transition-all shadow-md"
             >
               <span>Explore Marketplace</span>
-              <span className="text-lg font-bold">→</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/register?role=supplier"
-              className="inline-flex items-center gap-2 border border-white/30 text-white px-6 py-3.5 rounded font-medium hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-2 border border-white/30 text-white px-6 py-3.5 rounded-lg font-medium hover:bg-white/10 transition-colors"
             >
               Become a Supplier
             </Link>
@@ -88,8 +89,9 @@ export const HeroSection: React.FC = () => {
                 <p className="text-sm font-semibold text-white">Gujarat Chemical Corridor</p>
                 <p className="text-xs text-slate-400">Direct plant-to-plant industrial freight</p>
               </div>
-              <span className="text-xs bg-accent text-primary px-2.5 py-1 rounded font-bold">
-                ISO 9001
+              <span className="inline-flex items-center gap-1 text-xs bg-accent text-primary px-2.5 py-1 rounded font-bold">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>ISO 9001</span>
               </span>
             </div>
           </div>

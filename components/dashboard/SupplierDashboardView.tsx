@@ -1,20 +1,32 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Badge from '@/components/ui/Badge';
+import PortalNavBar from '@/components/layout/PortalNavBar';
 import { sampleChemicals } from '@/lib/mock-data';
 import { showToast } from '@/components/ui/Toast';
+import { getStoredSession, UserSession } from '@/lib/session';
 
 export const SupplierDashboardView: React.FC = () => {
+  const [session, setSession] = useState<UserSession | null>(null);
+
+  useEffect(() => {
+    setSession(getStoredSession());
+  }, []);
+
+  const companyName = session?.companyName || 'Aarti Specialty Chemicals Ltd.';
+
   return (
     <div className="space-y-6">
+      <PortalNavBar role="SUPPLIER" />
+
       {/* Header Banner */}
-      <section className="bg-surface border border-outline rounded-lg p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="bg-surface border border-outline rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-xl sm:text-2xl font-black text-primary tracking-tight">
-              Aarti Specialty Chemicals Ltd.
+              {companyName}
             </h1>
             <Badge variant="verified">ISO 9001 Audited Supplier</Badge>
           </div>

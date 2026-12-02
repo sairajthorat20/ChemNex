@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
+import { sampleChemicals } from '@/lib/mock-data';
 
 export const RfqWizard: React.FC = () => {
   const router = useRouter();
@@ -11,6 +12,21 @@ export const RfqWizard: React.FC = () => {
   const [casNumber, setCasNumber] = useState('56-81-5');
   const [quantity, setQuantity] = useState('4000');
   const [unit, setUnit] = useState('KG');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const chemId = params.get('chemicalId');
+    if (chemId) {
+      const matched = sampleChemicals.find((c) => c.id === chemId);
+      if (matched) {
+        setChemicalName(`${matched.name} (${matched.grade})`);
+        setCasNumber(matched.casNumber);
+        setQuantity(String(matched.moq));
+        setUnit(matched.moqUnit.toUpperCase());
+      }
+    }
+  }, []);
   const [targetDeliveryDate, setTargetDeliveryDate] = useState('2026-12-05');
   const [deliveryLocation, setDeliveryLocation] = useState('Plot E-18, MIDC Tarapur, Palghar, Maharashtra 401506');
   const [packagingPreference, setPackagingPreference] = useState('200L HDPE Drums (20 Drums)');

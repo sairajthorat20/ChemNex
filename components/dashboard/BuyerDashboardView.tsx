@@ -1,30 +1,44 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { AlertTriangle } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
+import PortalNavBar from '@/components/layout/PortalNavBar';
 import { sampleChemicals } from '@/lib/mock-data';
+import { getStoredSession, UserSession } from '@/lib/session';
 
 export const BuyerDashboardView: React.FC = () => {
+  const [session, setSession] = useState<UserSession | null>(null);
+
+  useEffect(() => {
+    setSession(getStoredSession());
+  }, []);
+
+  const displayName = session?.name || 'Rajesh Kulkarni';
+  const companyName = session?.companyName || 'Bharat Formulations Pvt. Ltd.';
+
   return (
     <div className="space-y-6">
+      <PortalNavBar role="BUYER" />
+
       {/* Welcome & Expiring Alert */}
-      <section className="bg-surface border border-outline rounded-lg p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="bg-surface border border-outline rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-xl sm:text-2xl font-black text-primary tracking-tight">
-              Welcome back, Rajesh Kulkarni
+              Welcome back, {displayName}
             </h1>
             <Badge variant="verified">Verified Buyer</Badge>
           </div>
           <p className="text-xs text-secondary mt-1">
-            Bharat Formulations Pvt. Ltd. (MIDC Tarapur Facility) • Active Sourcing Portal
+            {companyName} (MIDC Tarapur Facility) • Active Sourcing Portal
           </p>
         </div>
 
         {/* Expiring Alert */}
-        <div className="bg-amber-50 border border-amber-300 rounded p-3 text-xs flex items-center gap-3 self-start">
-          <span className="text-xl">⚠️</span>
+        <div className="bg-amber-50 border border-amber-300 rounded-lg p-3 text-xs flex items-center gap-3 self-start">
+          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
           <div>
             <p className="font-bold text-amber-900">State PCB Consent expires in 18 days</p>
             <Link href="/company/documents" className="text-[11px] text-amber-800 underline font-medium">

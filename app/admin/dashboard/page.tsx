@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import AdminDashboardView from '@/components/dashboard/AdminDashboardView';
+import PortalNavBar from '@/components/layout/PortalNavBar';
 
 export default function AdminDashboardPage() {
   return (
@@ -28,6 +29,8 @@ export default function AdminDashboardPage() {
             </Link>
           </div>
         </div>
+
+        <PortalNavBar role="ADMIN" />
 
         <AdminDashboardView />
       </div>
