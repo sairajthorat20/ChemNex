@@ -36,6 +36,13 @@ export async function getServerSession(
   return verifySessionToken(rawToken);
 }
 
+function shouldUseSecureCookie(): boolean {
+  const configuredUrl = process.env.NEXTAUTH_URL || process.env.NEXT_PUBLIC_APP_URL || '';
+  if (configuredUrl.startsWith('https://')) return true;
+  if (configuredUrl.startsWith('http://')) return false;
+  return Boolean(process.env.VERCEL);
+}
+
 export async function attachSessionCookie(
   response: NextResponse,
   user: Omit<SignedSessionPayload, 'exp'>
@@ -44,7 +51,7 @@ export async function attachSessionCookie(
   response.cookies.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: shouldUseSecureCookie(),
     maxAge: 60 * 60 * 24 * 7,
     path: '/',
   });
@@ -55,7 +62,7 @@ export function clearSessionCookie(response: NextResponse): NextResponse {
   response.cookies.set(SESSION_COOKIE_NAME, '', {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: shouldUseSecureCookie(),
     maxAge: 0,
     path: '/',
   });

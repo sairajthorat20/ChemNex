@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma, { executeWithFallback } from '@/lib/prisma';
 import { attachSessionCookie, hashPassword } from '@/lib/session-server';
-import { SessionRole } from '@/lib/session-token';
+import { SessionRole, SignedSessionPayload } from '@/lib/session-token';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,13 +35,17 @@ export async function POST(request: NextRequest) {
       isVerified: false,
     };
 
-    const userRecord = await executeWithFallback(
+    type RegisterResult =
+      | { kind: 'ok'; user: Omit<SignedSessionPayload, 'exp'> }
+      | { kind: 'email_exists' };
+
+    const registerResult = await executeWithFallback<RegisterResult>(
       async () => {
         const existing = await prisma.user.findUnique({
           where: { email: normalizedEmail },
         });
         if (existing) {
-          throw new Error('EMAIL_EXISTS');
+          return { kind: 'email_exists' };
         }
 
         const passwordHash = hashPassword(String(password));
@@ -64,16 +68,28 @@ export async function POST(request: NextRequest) {
         });
 
         return {
-          id: created.id,
-          name: created.name,
-          email: created.email,
-          role: created.role as SessionRole,
-          companyName: created.company?.name || fallbackUser.companyName,
-          isVerified: false,
+          kind: 'ok',
+          user: {
+            id: created.id,
+            name: created.name,
+            email: created.email,
+            role: created.role as SessionRole,
+            companyName: created.company?.name || fallbackUser.companyName,
+            isVerified: false,
+          },
         };
       },
-      fallbackUser
+      { kind: 'ok', user: fallbackUser }
     );
+
+    if (registerResult.kind === 'email_exists') {
+      return NextResponse.json(
+        { success: false, error: 'An account with this work email already exists.' },
+        { status: 409 }
+      );
+    }
+
+    const userRecord = registerResult.user;
 
     const response = NextResponse.json(
       {
@@ -86,12 +102,6 @@ export async function POST(request: NextRequest) {
     await attachSessionCookie(response, userRecord);
     return response;
   } catch (error) {
-    if ((error as Error).message === 'EMAIL_EXISTS') {
-      return NextResponse.json(
-        { success: false, error: 'An account with this work email already exists.' },
-        { status: 409 }
-      );
-    }
     console.error('Registration error:', error);
     return NextResponse.json(
       { success: false, error: 'Registration failed.' },

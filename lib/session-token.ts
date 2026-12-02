@@ -10,6 +10,36 @@ export interface SignedSessionPayload {
   exp: number;
 }
 
+export const defaultAccounts: Record<
+  SessionRole,
+  Omit<SignedSessionPayload, 'exp'> & { token?: string }
+> = {
+  BUYER: {
+    id: 'usr-buyer-001',
+    name: 'Rajesh Kulkarni',
+    email: 'buyer@chemnex.in',
+    role: 'BUYER',
+    companyName: 'Bharat Formulations Pvt. Ltd.',
+    isVerified: true,
+  },
+  SUPPLIER: {
+    id: 'usr-supplier-002',
+    name: 'Vikram Shah',
+    email: 'supplier@chemnex.in',
+    role: 'SUPPLIER',
+    companyName: 'Aarti Specialty Chemicals Ltd.',
+    isVerified: true,
+  },
+  ADMIN: {
+    id: 'usr-admin-003',
+    name: 'Meera Deshmukh',
+    email: 'admin@chemnex.in',
+    role: 'ADMIN',
+    companyName: 'Central Regulatory Compliance Cell',
+    isVerified: true,
+  },
+};
+
 export const SESSION_COOKIE_NAME = 'chemnex_auth_session';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 

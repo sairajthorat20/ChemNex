@@ -21,7 +21,10 @@ export const LoginForm: React.FC = () => {
   const [resetSent, setResetSent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleModalOpen, setIsGoogleModalOpen] = useState(false);
-  const [loginFeedback, setLoginFeedback] = useState<string | null>(null);
+  const [loginFeedback, setLoginFeedback] = useState<{
+    type: 'error' | 'success';
+    message: string;
+  } | null>(null);
 
   const handleRoleQuickSelect = (role: 'BUYER' | 'SUPPLIER' | 'ADMIN') => {
     setSelectedRole(role);
@@ -50,7 +53,7 @@ export const LoginForm: React.FC = () => {
 
   const handleGoogleSuccess = (session: UserSession) => {
     setIsGoogleModalOpen(false);
-    setLoginFeedback(`Signed in with Google as ${session.name}`);
+    setLoginFeedback({ type: 'success', message: `Signed in with Google as ${session.name}` });
     setTimeout(() => {
       if (session.role === 'BUYER') router.push('/buyer/dashboard');
       else if (session.role === 'SUPPLIER') router.push('/supplier/dashboard');
@@ -76,13 +79,13 @@ export const LoginForm: React.FC = () => {
       const data = await res.json();
 
       if (!res.ok || !data.success || !data.user) {
-        setLoginFeedback(data.error || 'Invalid credentials.');
+        setLoginFeedback({ type: 'error', message: data.error || 'Invalid credentials.' });
         return;
       }
 
       const session: UserSession = data.user;
       setStoredSession(session);
-      setLoginFeedback(`Authenticating ${session.name}...`);
+      setLoginFeedback({ type: 'success', message: `Authenticating ${session.name}...` });
 
       const nextParam =
         typeof window !== 'undefined'
@@ -103,7 +106,7 @@ export const LoginForm: React.FC = () => {
         router.push('/admin/dashboard');
       }
     } catch {
-      setLoginFeedback('Network error during authentication.');
+      setLoginFeedback({ type: 'error', message: 'Network error during authentication.' });
     } finally {
       setIsLoading(false);
     }
@@ -246,8 +249,14 @@ export const LoginForm: React.FC = () => {
               </label>
 
               {loginFeedback && (
-                <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium">
-                  {loginFeedback}
+                <div
+                  className={`p-2.5 rounded-lg border text-xs font-medium ${
+                    loginFeedback.type === 'error'
+                      ? 'bg-red-50 border-red-200 text-red-700'
+                      : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                  }`}
+                >
+                  {loginFeedback.message}
                 </div>
               )}
 

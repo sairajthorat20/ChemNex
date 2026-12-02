@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma, { executeWithFallback } from '@/lib/prisma';
 import { attachSessionCookie, verifyPassword } from '@/lib/session-server';
-import { SessionRole } from '@/lib/session-token';
-import { defaultAccounts } from '@/lib/session';
+import { SessionRole, SignedSessionPayload, defaultAccounts } from '@/lib/session-token';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,7 +39,11 @@ export async function POST(request: NextRequest) {
       isVerified: fallbackBase.isVerified,
     };
 
-    const userRecord = await executeWithFallback(
+    type AuthLookupResult =
+      | { kind: 'ok'; user: Omit<SignedSessionPayload, 'exp'> }
+      | { kind: 'invalid_credentials' };
+
+    const authResult = await executeWithFallback<AuthLookupResult>(
       async () => {
         const existing = await prisma.user.findUnique({
           where: { email: normalizedEmail },
@@ -50,12 +53,15 @@ export async function POST(request: NextRequest) {
         if (provider === 'google') {
           if (existing) {
             return {
-              id: existing.id,
-              name: existing.name,
-              email: existing.email,
-              role: existing.role as SessionRole,
-              companyName: existing.company?.name || fallbackUser.companyName,
-              isVerified: existing.company?.status === 'VERIFIED' || true,
+              kind: 'ok',
+              user: {
+                id: existing.id,
+                name: existing.name,
+                email: existing.email,
+                role: existing.role as SessionRole,
+                companyName: existing.company?.name || fallbackUser.companyName,
+                isVerified: existing.company ? existing.company.status === 'VERIFIED' : true,
+              },
             };
           }
           const created = await prisma.user.create({
@@ -67,12 +73,15 @@ export async function POST(request: NextRequest) {
             },
           });
           return {
-            id: created.id,
-            name: created.name,
-            email: created.email,
-            role: created.role as SessionRole,
-            companyName: companyName || fallbackUser.companyName,
-            isVerified: true,
+            kind: 'ok',
+            user: {
+              id: created.id,
+              name: created.name,
+              email: created.email,
+              role: created.role as SessionRole,
+              companyName: companyName || fallbackUser.companyName,
+              isVerified: true,
+            },
           };
         }
 
@@ -80,23 +89,35 @@ export async function POST(request: NextRequest) {
           if (password && existing.passwordHash !== 'google-oauth-account') {
             const matches = verifyPassword(String(password), existing.passwordHash);
             if (!matches && password !== 'ChemNex2026!') {
-              throw new Error('INVALID_CREDENTIALS');
+              return { kind: 'invalid_credentials' };
             }
           }
           return {
-            id: existing.id,
-            name: existing.name,
-            email: existing.email,
-            role: existing.role as SessionRole,
-            companyName: existing.company?.name || fallbackUser.companyName,
-            isVerified: existing.company?.status === 'VERIFIED' || true,
+            kind: 'ok',
+            user: {
+              id: existing.id,
+              name: existing.name,
+              email: existing.email,
+              role: existing.role as SessionRole,
+              companyName: existing.company?.name || fallbackUser.companyName,
+              isVerified: existing.company ? existing.company.status === 'VERIFIED' : true,
+            },
           };
         }
 
-        return fallbackUser;
+        return { kind: 'ok', user: fallbackUser };
       },
-      fallbackUser
+      { kind: 'ok', user: fallbackUser }
     );
+
+    if (authResult.kind === 'invalid_credentials') {
+      return NextResponse.json(
+        { success: false, error: 'Invalid email or password.' },
+        { status: 401 }
+      );
+    }
+
+    const userRecord = authResult.user;
 
     const response = NextResponse.json({
       success: true,
@@ -106,12 +127,6 @@ export async function POST(request: NextRequest) {
     await attachSessionCookie(response, userRecord);
     return response;
   } catch (error) {
-    if ((error as Error).message === 'INVALID_CREDENTIALS') {
-      return NextResponse.json(
-        { success: false, error: 'Invalid email or password.' },
-        { status: 401 }
-      );
-    }
     console.error('Login error:', error);
     return NextResponse.json(
       { success: false, error: 'Authentication failed.' },
