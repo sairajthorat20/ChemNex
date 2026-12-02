@@ -16,6 +16,7 @@ import {
 import { getStoredSession, clearStoredSession, UserSession } from '@/lib/session';
 import { sampleChemicals } from '@/lib/mock-data';
 import { sanitizeSearchQuery } from '@/lib/compliance';
+import ChemNexLogo from '@/components/ui/ChemNexLogo';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -110,18 +111,8 @@ export const Navbar: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo + Desktop Nav */}
           <div className="flex items-center gap-6 lg:gap-8">
-            <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-              <div className="w-8 h-8 rounded bg-accent flex items-center justify-center font-black text-primary text-lg shadow-sm group-hover:scale-105 transition-transform">
-                C
-              </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold text-lg tracking-tight text-white flex items-center leading-none">
-                  Chem<span className="text-accent">Nex</span>
-                </span>
-                <span className="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5 font-mono">
-                  B2B Chemicals
-                </span>
-              </div>
+            <Link href="/" className="shrink-0">
+              <ChemNexLogo variant="dark" size="sm" subtitle="B2B Chemicals" />
             </Link>
 
             <nav className="hidden md:flex items-center gap-5 text-sm font-medium">

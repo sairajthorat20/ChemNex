@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button';
 import { setStoredSession, defaultAccounts, UserSession } from '@/lib/session';
 import { getGoogleOAuthURL } from '@/lib/google-auth';
 import GoogleAuthModal from '@/components/auth/GoogleAuthModal';
+import ChemNexLogo from '@/components/ui/ChemNexLogo';
 
 export const LoginForm: React.FC = () => {
   const router = useRouter();
@@ -95,6 +96,9 @@ export const LoginForm: React.FC = () => {
           <div className="flex flex-col gap-6">
             {/* Header */}
             <div>
+              <div className="mb-4">
+                <ChemNexLogo variant="light" size="sm" subtitle="Verified Sourcing Portal" />
+              </div>
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-mono uppercase text-secondary font-bold tracking-wider">
                   Enterprise Sourcing Portal

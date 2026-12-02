@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import ChemNexLogo from '@/components/ui/ChemNexLogo';
 
 export const Footer: React.FC = () => {
   return (
@@ -8,14 +9,9 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 pb-12 border-b border-white/10">
           {/* Brand info */}
           <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded bg-accent flex items-center justify-center font-black text-primary text-xl">
-                C
-              </div>
-              <span className="font-extrabold text-xl tracking-tight text-white">
-                Chem<span className="text-accent">Nex</span>
-              </span>
-            </div>
+            <Link href="/" className="inline-block">
+              <ChemNexLogo variant="dark" size="md" subtitle="B2B Chemical Exchange" />
+            </Link>
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
               Connecting Chemistry. Powering Industry. India&apos;s premier enterprise chemical trading platform connecting verified manufacturers and industrial procurement teams.
             </p>

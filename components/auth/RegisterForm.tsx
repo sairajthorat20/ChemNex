@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button';
 import { setStoredSession, UserSession } from '@/lib/session';
 import { getGoogleOAuthURL } from '@/lib/google-auth';
 import GoogleAuthModal from '@/components/auth/GoogleAuthModal';
+import ChemNexLogo from '@/components/ui/ChemNexLogo';
 
 export const RegisterForm: React.FC = () => {
   const router = useRouter();
@@ -63,6 +64,9 @@ export const RegisterForm: React.FC = () => {
     <>
       <div className="w-full max-w-xl bg-surface border border-outline rounded-2xl p-7 sm:p-9 flex flex-col gap-6 shadow-xl">
         <div>
+          <div className="mb-4">
+            <ChemNexLogo variant="light" size="sm" subtitle="Enterprise Sourcing Network" />
+          </div>
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase text-secondary font-bold tracking-wider">
               Enterprise Sourcing Network
