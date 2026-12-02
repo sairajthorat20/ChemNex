@@ -6,7 +6,7 @@ updated: 2026-12-02T18:42:00+05:30
 
 # Roadmap — ChemNex B2B Chemical Marketplace
 
-> **Current Phase:** 12 - Server-Side Auth, RBAC Middleware & Compliance Enforcement  
+> **Current Phase:** 13 - Admin Audit APIs, Logistics Telemetry & Dashboard Charts  
 > **Status:** ready for execution
 
 ## Must-Haves (Milestone v1.0 & v2.0 — Complete ✅)
@@ -29,7 +29,7 @@ updated: 2026-12-02T18:42:00+05:30
 - [x] Fix `Dockerfile` missing `public/` build error (`next.config.mjs` `output: 'standalone'`) and fix invalid chemical ID 404 handling.
 - [x] Interactive Bulk Price & 18% GST Calculator + `@media print` Tax Invoice PDF export + live `/api/health` badge.
 - [x] Wire all UI screens (Marketplace, Add Chemical, RFQ, Quotations, Orders, Document Vault) to live `/api/*` endpoints.
-- [ ] Signed `httpOnly` server session cookies, Google OAuth DB upsert, `middleware.ts` RBAC guard, and server-side eligibility checks in `POST /api/rfqs`.
+- [x] Signed `httpOnly` server session cookies, Google OAuth DB upsert, `middleware.ts` RBAC guard, and server-side eligibility checks in `POST /api/rfqs`.
 - [ ] Admin verification & shipment milestone write APIs + presigned S3 downloads + dashboard SVG analytics charts.
 - [ ] Automated Vitest compliance unit tests and hardened CI pipeline (`npm run lint` + `npm test`).
 
@@ -75,14 +75,14 @@ updated: 2026-12-02T18:42:00+05:30
 ---
 
 ### Phase 12: Server-Side Auth, RBAC Middleware & Compliance Enforcement
-**Status:** 📋 Planned  
+**Status:** ✅ Complete  
 **Objective:** Replace client-only `localStorage` auth with signed `httpOnly` session cookies, persist Google OAuth users in Prisma, enforce RBAC in `middleware.ts`, and validate buyer permits server-side in `POST /api/rfqs`.  
 **Depends on:** Phase 11  
 **Requirements:** REQ-20, REQ-21, NFR-06  
 
 **Plans:**
-- [ ] Plan 12.1: Signed `httpOnly` session cookies & Google OAuth DB persistence
-- [ ] Plan 12.2: RBAC Edge Middleware (`middleware.ts`) & server-side compliance enforcement
+- [x] Plan 12.1: Signed `httpOnly` session cookies & Google OAuth DB persistence
+- [x] Plan 12.2: RBAC Edge Middleware (`middleware.ts`) & server-side compliance enforcement
 
 ---
 
@@ -116,6 +116,6 @@ updated: 2026-12-02T18:42:00+05:30
 | 1–9 (Milestones v1.0 & v2.0) | ✅ | 16/16 | 100% |
 | 10. Container Fix & Interactive UX | ✅ | 2/2 | 100% |
 | 11. Frontend-to-API Data Wiring | ✅ | 2/2 | 100% |
-| 12. Server Auth, RBAC & Compliance | 📋 | 0/2 | 0% |
+| 12. Server Auth, RBAC & Compliance | ✅ | 2/2 | 100% |
 | 13. Admin Audit, Logistics & Charts | 📋 | 0/2 | 0% |
 | 14. Automated Testing & CI Hardening | 📋 | 0/1 | 0% |

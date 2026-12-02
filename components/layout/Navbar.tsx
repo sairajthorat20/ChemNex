@@ -13,7 +13,7 @@ import {
   LogOut,
   LayoutDashboard,
 } from 'lucide-react';
-import { getStoredSession, clearStoredSession, UserSession } from '@/lib/session';
+import { getStoredSession, setStoredSession, clearStoredSession, UserSession } from '@/lib/session';
 import { sampleChemicals } from '@/lib/mock-data';
 import { sanitizeSearchQuery } from '@/lib/compliance';
 import ChemNexLogo from '@/components/ui/ChemNexLogo';
@@ -37,6 +37,19 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     setMounted(true);
     setSession(getStoredSession());
+
+    // Sync client display state with signed httpOnly server cookie
+    fetch('/api/auth/me')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.authenticated && data.user) {
+          setStoredSession(data.user);
+          setSession(data.user);
+        }
+      })
+      .catch(() => {
+        // Ignore network errors on hydration
+      });
 
     const handleAuthChange = () => {
       setSession(getStoredSession());
@@ -65,7 +78,12 @@ export const Navbar: React.FC = () => {
     setCmdOpen(false);
   }, [pathname]);
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch {
+      // Proceed with local cleanup
+    }
     clearStoredSession();
     setSession(null);
     router.push('/');

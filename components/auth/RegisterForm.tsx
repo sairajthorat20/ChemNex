@@ -39,25 +39,40 @@ export const RegisterForm: React.FC = () => {
     router.push(`/onboarding?role=${role.toLowerCase()}&company=${encodeURIComponent(session.companyName)}`);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
-    const newSession: UserSession = {
-      id: `usr_${Date.now()}`,
-      name: fullName,
-      email: email,
-      role: role,
-      companyName: companyName,
-      isVerified: false,
-      token: `jwt_reg_${Date.now()}`,
-    };
-    setStoredSession(newSession);
+    try {
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fullName,
+          email,
+          password,
+          role,
+          companyName,
+        }),
+      });
+      const data = await res.json();
+      const userSession: UserSession =
+        res.ok && data.success && data.user
+          ? data.user
+          : {
+              id: `usr_${Date.now()}`,
+              name: fullName,
+              email,
+              role,
+              companyName,
+              isVerified: false,
+            };
 
-    setTimeout(() => {
-      setIsLoading(false);
+      setStoredSession(userSession);
       router.push(`/onboarding?role=${role.toLowerCase()}&company=${encodeURIComponent(companyName)}`);
-    }, 500);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (

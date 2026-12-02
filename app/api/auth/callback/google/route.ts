@@ -1,4 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import prisma, { executeWithFallback } from '@/lib/prisma';
+import { attachSessionCookie } from '@/lib/session-server';
+import { SessionRole } from '@/lib/session-token';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -9,7 +12,6 @@ export async function GET(request: NextRequest) {
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
   if (!code || !clientId || !clientSecret) {
-    // If credentials aren't set in environment, redirect to login with notification
     return NextResponse.redirect(
       new URL('/login?error=GoogleCredentialsNotConfigured', request.url)
     );
@@ -44,26 +46,60 @@ export async function GET(request: NextRequest) {
     });
 
     const googleUser = await userResponse.json();
+    const role: SessionRole = state === 'supplier' ? 'SUPPLIER' : 'BUYER';
+    const normalizedEmail = String(googleUser.email || '').trim().toLowerCase();
+    const displayName = String(googleUser.name || normalizedEmail.split('@')[0] || 'ChemNex User');
+    const defaultCompany =
+      role === 'SUPPLIER' ? 'ChemNex Verified Supplier' : 'ChemNex Enterprise Buyer';
 
-    // 3. Set cookie or redirect with session info
-    const role = state === 'supplier' ? 'supplier' : 'buyer';
-    const redirectTarget = role === 'supplier' ? '/supplier/dashboard' : '/buyer/dashboard';
+    // 3. Upsert Google user in PostgreSQL via resilient executeWithFallback
+    const sessionUser = await executeWithFallback(
+      async () => {
+        const existing = await prisma.user.findUnique({
+          where: { email: normalizedEmail },
+          include: { company: true },
+        });
+        if (existing) {
+          return {
+            id: existing.id,
+            name: existing.name,
+            email: existing.email,
+            role: existing.role as SessionRole,
+            companyName: existing.company?.name || defaultCompany,
+            isVerified: existing.company?.status === 'VERIFIED' || true,
+          };
+        }
+        const created = await prisma.user.create({
+          data: {
+            email: normalizedEmail,
+            name: displayName,
+            passwordHash: 'google-oauth-account',
+            role,
+          },
+        });
+        return {
+          id: created.id,
+          name: created.name,
+          email: created.email,
+          role: created.role as SessionRole,
+          companyName: defaultCompany,
+          isVerified: true,
+        };
+      },
+      {
+        id: `usr_google_${Date.now()}`,
+        name: displayName,
+        email: normalizedEmail,
+        role,
+        companyName: defaultCompany,
+        isVerified: true,
+      }
+    );
 
+    const redirectTarget = role === 'SUPPLIER' ? '/supplier/dashboard' : '/buyer/dashboard';
     const response = NextResponse.redirect(new URL(redirectTarget, request.url));
 
-    // Set secure auth cookie
-    response.cookies.set('chemnex_google_user', JSON.stringify({
-      email: googleUser.email,
-      name: googleUser.name,
-      picture: googleUser.picture,
-      role: role.toUpperCase(),
-    }), {
-      httpOnly: false,
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
-      path: '/',
-    });
-
+    await attachSessionCookie(response, sessionUser);
     return response;
   } catch (err) {
     console.error('Google Auth callback error:', err);

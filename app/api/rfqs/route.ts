@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma, { executeWithFallback } from '@/lib/prisma';
 import { sampleRfqData } from '@/lib/procurement-data';
+import { getServerSession } from '@/lib/session-server';
+import { evaluateChemicalEligibility } from '@/lib/compliance';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,6 +59,20 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    const session = await getServerSession(request);
+    if (!session) {
+      return NextResponse.json(
+        { success: false, error: 'Authentication required to submit an RFQ.' },
+        { status: 401 }
+      );
+    }
+    if (session.role !== 'BUYER' && session.role !== 'ADMIN') {
+      return NextResponse.json(
+        { success: false, error: 'Only verified Buyer accounts can submit RFQs.' },
+        { status: 403 }
+      );
+    }
+
     const body = await request.json();
     const { chemicalId, quantity, unit = 'kg', targetPrice, deliveryPincode, requiredByDate, notes } = body;
 
@@ -67,17 +83,37 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Server-side statutory eligibility enforcement
+    const eligibility = evaluateChemicalEligibility(String(chemicalId));
+    if (!eligibility.canProceedToRfq) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: eligibility.actionRequired || eligibility.headline,
+          eligibility,
+        },
+        { status: 403 }
+      );
+    }
+
     const newRfq = await executeWithFallback<any>(
       async () => {
-        const defaultBuyer = await prisma.user.findFirst({
-          where: { role: 'BUYER' },
-        });
+        const actorUser =
+          (await prisma.user.findUnique({ where: { id: session.id } })) ||
+          (await prisma.user.findUnique({ where: { email: session.email } }));
 
-        if (!defaultBuyer) throw new Error('No registered buyer account found.');
+        if (!actorUser) throw new Error('Authenticated buyer record not found in database.');
+
+        const targetChemical = await prisma.chemical.findUnique({
+          where: { id: chemicalId },
+        });
+        if (targetChemical?.requiresLicense && !session.isVerified) {
+          throw new Error('COMPLIANCE_BLOCKED');
+        }
 
         return await prisma.rfq.create({
           data: {
-            buyerId: defaultBuyer.id,
+            buyerId: actorUser.id,
             chemicalId,
             quantity: parseFloat(quantity),
             unit,
@@ -90,6 +126,7 @@ export async function POST(request: NextRequest) {
       },
       {
         id: `rfq_${Date.now()}`,
+        buyerId: session.id,
         chemicalId,
         quantity: parseFloat(quantity),
         unit,
@@ -109,6 +146,15 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
   } catch (error) {
+    if ((error as Error).message === 'COMPLIANCE_BLOCKED') {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Statutory compliance clearance required before procuring licensed chemicals.',
+        },
+        { status: 403 }
+      );
+    }
     console.error('Error creating RFQ:', error);
     return NextResponse.json({ success: false, error: (error as Error).message }, { status: 500 });
   }

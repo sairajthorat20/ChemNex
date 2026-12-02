@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma, { executeWithFallback } from '@/lib/prisma';
 import { sampleRfqData } from '@/lib/procurement-data';
+import { getServerSession } from '@/lib/session-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,6 +70,20 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    const session = await getServerSession(request);
+    if (!session) {
+      return NextResponse.json(
+        { success: false, error: 'Authentication required to issue a Purchase Order.' },
+        { status: 401 }
+      );
+    }
+    if (session.role !== 'BUYER' && session.role !== 'ADMIN') {
+      return NextResponse.json(
+        { success: false, error: 'Only verified Buyer or Admin accounts can issue Purchase Orders.' },
+        { status: 403 }
+      );
+    }
+
     const body = await request.json();
     const { rfqId, quotationId, quantity, unitPrice } = body;
 
@@ -83,11 +98,11 @@ export async function POST(request: NextRequest) {
 
     const newOrder = await executeWithFallback<any>(
       async () => {
-        const defaultBuyer = await prisma.user.findFirst({
-          where: { role: 'BUYER' },
-        });
+        const actorBuyer =
+          (await prisma.user.findUnique({ where: { id: session.id } })) ||
+          (await prisma.user.findUnique({ where: { email: session.email } }));
 
-        if (!defaultBuyer) throw new Error('No buyer account found.');
+        if (!actorBuyer) throw new Error('Authenticated buyer account not found.');
 
         // Update RFQ & Quotation status
         await prisma.rfq.update({
@@ -106,7 +121,7 @@ export async function POST(request: NextRequest) {
           data: {
             rfqId,
             quotationId,
-            buyerId: defaultBuyer.id,
+            buyerId: actorBuyer.id,
             orderNumber,
             totalAmount: Math.round(calculatedTotal),
             currency: 'INR',

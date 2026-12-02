@@ -7,23 +7,24 @@ updated: 2026-12-02T18:42:00+05:30
 ## Current Position
 
 **Milestone:** v3.0 (Production Hardening, Full-Stack API Wiring & Enterprise UX)  
-**Phase:** Phase 11 - Complete (100%) | Next: Phase 12  
-**Status:** ready for Phase 12 execution  
-**Plan:** 11.2 Complete
+**Phase:** Phase 12 - Complete (100%) | Next: Phase 13  
+**Status:** ready for Phase 13 execution  
+**Plan:** 12.2 Complete
 
 ## Last Action
 
-Completed Phase 11 (Full-Stack Frontend-to-API Data Wiring):
-- Wired `app/marketplace/page.tsx` to `GET /api/chemicals` with debounced queries, abort control, loading skeletons, and resilient fallback.
-- Wired `components/supplier/AddChemicalWizard.tsx` to `POST /api/chemicals` with inline CAS Modulo-10 validation feedback.
-- Wired `components/procurement/RfqWizard.tsx` to `POST /api/rfqs`, `QuotationComparisonMatrix.tsx` to `GET /api/quotations` & `POST /api/orders`, and `InvoiceSummary.tsx` to `GET /api/orders`.
-- Wired `components/company/DocumentVault.tsx` file selection & presigned S3 upload flow to `POST /api/documents/upload`.
+Completed Phase 12 (Server-Side Auth, RBAC Middleware & Compliance Enforcement):
+- Created Edge-compatible HMAC-SHA256 Web Crypto session signing (`lib/session-token.ts`) and server cookie/password helpers (`lib/session-server.ts`).
+- Implemented `/api/auth/login`, `/api/auth/register`, `/api/auth/logout`, `/api/auth/me` and hardened `/api/auth/callback/google` with Prisma `User` upsert & `httpOnly: true` signed cookie.
+- Wired `LoginForm`, `RegisterForm`, `GoogleAuthModal`, and `Navbar` to server auth APIs.
+- Added `middleware.ts` RBAC guard protecting `/buyer/*`, `/supplier/*`, `/admin/*`, `/company/*`, `/quotations/*`, `/orders-tracking/*`, and mutating `/api/*` endpoints.
+- Bound API actors (`rfqs`, `quotations`, `orders`, `chemicals`) to `getServerSession()` and enforced `evaluateChemicalEligibility()` inside `POST /api/rfqs`.
 
 ## Milestone Status
 
 - **Milestone v1.0 (Phases 1–5):** Complete (100%)
 - **Milestone v2.0 (Phases 6–9):** Complete (100%)
-- **Milestone v3.0 (Phases 10–14):** In Progress (4/9 plans executed)
+- **Milestone v3.0 (Phases 10–14):** In Progress (6/9 plans executed)
 
 ## Active Decisions
 

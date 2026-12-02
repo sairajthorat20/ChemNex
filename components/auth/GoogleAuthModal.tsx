@@ -23,43 +23,59 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSelectAccount = (account: { name: string; email: string; avatar: string }) => {
+  const completeGoogleSignIn = async (payload: {
+    name: string;
+    email: string;
+    companyName: string;
+  }) => {
     setIsSubmitting(true);
-    setTimeout(() => {
-      const session: UserSession = {
-        id: `usr_google_${Date.now()}`,
-        name: account.name,
-        email: account.email,
-        role: role,
-        companyName: role === 'BUYER' ? 'Bharat Formulations Pvt. Ltd.' : 'Aarti Specialty Chemicals',
-        isVerified: true,
-        token: `google_oauth_token_${Date.now()}`,
-      };
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: payload.email,
+          name: payload.name,
+          role,
+          companyName: payload.companyName,
+          provider: 'google',
+        }),
+      });
+      const data = await res.json();
+      const session: UserSession =
+        res.ok && data.success && data.user
+          ? data.user
+          : {
+              id: `usr_google_${Date.now()}`,
+              name: payload.name,
+              email: payload.email,
+              role,
+              companyName: payload.companyName,
+              isVerified: true,
+            };
       setStoredSession(session);
-      setIsSubmitting(false);
       onSuccess(session);
-    }, 500);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleSelectAccount = (account: { name: string; email: string; avatar: string }) => {
+    void completeGoogleSignIn({
+      name: account.name,
+      email: account.email,
+      companyName: role === 'BUYER' ? 'Bharat Formulations Pvt. Ltd.' : 'Aarti Specialty Chemicals',
+    });
   };
 
   const handleCustomSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!customEmail) return;
-
-    setIsSubmitting(true);
-    setTimeout(() => {
-      const session: UserSession = {
-        id: `usr_google_${Date.now()}`,
-        name: customName || customEmail.split('@')[0],
-        email: customEmail,
-        role: role,
-        companyName: role === 'BUYER' ? 'Acme Chemical Formulations' : 'Premier Synthetics Ltd',
-        isVerified: true,
-        token: `google_oauth_token_${Date.now()}`,
-      };
-      setStoredSession(session);
-      setIsSubmitting(false);
-      onSuccess(session);
-    }, 500);
+    void completeGoogleSignIn({
+      name: customName || customEmail.split('@')[0],
+      email: customEmail,
+      companyName: role === 'BUYER' ? 'Acme Chemical Formulations' : 'Premier Synthetics Ltd',
+    });
   };
 
   return (

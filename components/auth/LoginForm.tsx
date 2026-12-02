@@ -58,30 +58,55 @@ export const LoginForm: React.FC = () => {
     }, 400);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    setLoginFeedback(null);
 
-    const baseAccount = defaultAccounts[selectedRole];
-    const session: UserSession = {
-      ...baseAccount,
-      email: email,
-      token: `jwt_sess_${Date.now()}_${Math.random().toString(36).substring(7)}`,
-    };
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          password,
+          role: selectedRole,
+        }),
+      });
+      const data = await res.json();
 
-    setStoredSession(session);
-    setLoginFeedback(`Authenticating ${session.name}...`);
+      if (!res.ok || !data.success || !data.user) {
+        setLoginFeedback(data.error || 'Invalid credentials.');
+        return;
+      }
 
-    setTimeout(() => {
-      setIsLoading(false);
-      if (selectedRole === 'BUYER') {
+      const session: UserSession = data.user;
+      setStoredSession(session);
+      setLoginFeedback(`Authenticating ${session.name}...`);
+
+      const nextParam =
+        typeof window !== 'undefined'
+          ? new URLSearchParams(window.location.search).get('next')
+          : null;
+      const safeNext =
+        nextParam && nextParam.startsWith('/') && !nextParam.startsWith('//')
+          ? nextParam
+          : null;
+
+      if (safeNext) {
+        router.push(safeNext);
+      } else if (session.role === 'BUYER') {
         router.push('/buyer/dashboard');
-      } else if (selectedRole === 'SUPPLIER') {
+      } else if (session.role === 'SUPPLIER') {
         router.push('/supplier/dashboard');
       } else {
         router.push('/admin/dashboard');
       }
-    }, 600);
+    } catch {
+      setLoginFeedback('Network error during authentication.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleSendReset = (e: React.FormEvent) => {

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import prisma, { executeWithFallback } from '@/lib/prisma';
 import { sampleChemicals } from '@/lib/mock-data';
 import { validateCasNumber, sanitizeSearchQuery } from '@/lib/compliance';
+import { getServerSession } from '@/lib/session-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -80,6 +81,20 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    const session = await getServerSession(request);
+    if (!session) {
+      return NextResponse.json(
+        { success: false, error: 'Authentication required to publish chemical listings.' },
+        { status: 401 }
+      );
+    }
+    if (session.role !== 'SUPPLIER' && session.role !== 'ADMIN') {
+      return NextResponse.json(
+        { success: false, error: 'Only verified Supplier accounts can add chemical listings.' },
+        { status: 403 }
+      );
+    }
+
     const body = await request.json();
     const {
       name,
@@ -114,8 +129,14 @@ export async function POST(request: NextRequest) {
     // 2. Persist to PostgreSQL via Prisma
     const newChemical = await executeWithFallback<any>(
       async () => {
-        // Resolve a valid supplier company or use first verified supplier
+        // Resolve authenticated supplier's company first
         let targetSupplierId = supplierId;
+        if (!targetSupplierId) {
+          const actorCompany = await prisma.company.findUnique({
+            where: { userId: session.id },
+          });
+          targetSupplierId = actorCompany?.id;
+        }
         if (!targetSupplierId) {
           const defaultSupplier = await prisma.company.findFirst({
             where: { status: 'VERIFIED' },

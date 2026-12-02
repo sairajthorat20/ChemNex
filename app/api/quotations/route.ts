@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma, { executeWithFallback } from '@/lib/prisma';
 import { sampleRfqData } from '@/lib/procurement-data';
+import { getServerSession } from '@/lib/session-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,6 +52,20 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    const session = await getServerSession(request);
+    if (!session) {
+      return NextResponse.json(
+        { success: false, error: 'Authentication required to submit quotations.' },
+        { status: 401 }
+      );
+    }
+    if (session.role !== 'SUPPLIER' && session.role !== 'ADMIN') {
+      return NextResponse.json(
+        { success: false, error: 'Only verified Supplier accounts can submit quotations.' },
+        { status: 403 }
+      );
+    }
+
     const body = await request.json();
     const { rfqId, supplierId, unitPrice, validUntil, leadTimeDays, paymentTerms, deliveryTerms, notes } = body;
 
@@ -65,10 +80,16 @@ export async function POST(request: NextRequest) {
       async () => {
         let targetSupplierId = supplierId;
         if (!targetSupplierId) {
-          const defaultSupplier = await prisma.company.findFirst({
+          const actorCompany = await prisma.company.findUnique({
+            where: { userId: session.id },
+          });
+          targetSupplierId = actorCompany?.id;
+        }
+        if (!targetSupplierId) {
+          const fallbackSupplier = await prisma.company.findFirst({
             where: { status: 'VERIFIED' },
           });
-          targetSupplierId = defaultSupplier?.id;
+          targetSupplierId = fallbackSupplier?.id;
         }
 
         if (!targetSupplierId) throw new Error('No verified supplier company found.');
