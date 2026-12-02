@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Eye, EyeOff } from 'lucide-react';
 import Button from '@/components/ui/Button';
@@ -10,8 +9,13 @@ import { getGoogleOAuthURL } from '@/lib/google-auth';
 import GoogleAuthModal from '@/components/auth/GoogleAuthModal';
 import ChemNexLogo from '@/components/ui/ChemNexLogo';
 
+function getRoleDashboardPath(role: UserSession['role']): string {
+  if (role === 'SUPPLIER') return '/supplier/dashboard';
+  if (role === 'ADMIN') return '/admin/dashboard';
+  return '/buyer/dashboard';
+}
+
 export const LoginForm: React.FC = () => {
-  const router = useRouter();
   const [email, setEmail] = useState('buyer@chemnex.in');
   const [password, setPassword] = useState('ChemNex2026!');
   const [showPassword, setShowPassword] = useState(false);
@@ -55,10 +59,8 @@ export const LoginForm: React.FC = () => {
     setIsGoogleModalOpen(false);
     setLoginFeedback({ type: 'success', message: `Signed in with Google as ${session.name}` });
     setTimeout(() => {
-      if (session.role === 'BUYER') router.push('/buyer/dashboard');
-      else if (session.role === 'SUPPLIER') router.push('/supplier/dashboard');
-      else router.push('/admin/dashboard');
-    }, 400);
+      window.location.assign(getRoleDashboardPath(session.role));
+    }, 300);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -96,15 +98,7 @@ export const LoginForm: React.FC = () => {
           ? nextParam
           : null;
 
-      if (safeNext) {
-        router.push(safeNext);
-      } else if (session.role === 'BUYER') {
-        router.push('/buyer/dashboard');
-      } else if (session.role === 'SUPPLIER') {
-        router.push('/supplier/dashboard');
-      } else {
-        router.push('/admin/dashboard');
-      }
+      window.location.assign(safeNext || getRoleDashboardPath(session.role));
     } catch {
       setLoginFeedback({ type: 'error', message: 'Network error during authentication.' });
     } finally {

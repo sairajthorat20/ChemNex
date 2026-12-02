@@ -45,7 +45,7 @@ export const Footer: React.FC = () => {
               <li><Link href="/compliance-review" className="hover:text-accent">Statutory KYC Rules</Link></li>
               <li><Link href="/compliance-review" className="hover:text-accent">Poisons Act Verification</Link></li>
               <li><Link href="/compliance-review" className="hover:text-accent">Safety Data Sheets (SDS)</Link></li>
-              <li><Link href="/admin/verifications" className="hover:text-accent">GSTIN &amp; PAN Audit</Link></li>
+              <li><Link href="/admin/verifications" prefetch={false} className="hover:text-accent">GSTIN &amp; PAN Audit</Link></li>
               <li><Link href="/about" className="hover:text-accent">About ChemNex &amp; Terms</Link></li>
             </ul>
           </div>
@@ -56,9 +56,9 @@ export const Footer: React.FC = () => {
               Enterprise Portals
             </h4>
             <ul className="space-y-2 text-sm text-slate-400">
-              <li><Link href="/buyer/dashboard" className="hover:text-accent">Buyer Dashboard</Link></li>
-              <li><Link href="/supplier/dashboard" className="hover:text-accent">Supplier Portal</Link></li>
-              <li><Link href="/admin/dashboard" className="hover:text-accent">Compliance Officer</Link></li>
+              <li><Link href="/buyer/dashboard" prefetch={false} className="hover:text-accent">Buyer Dashboard</Link></li>
+              <li><Link href="/supplier/dashboard" prefetch={false} className="hover:text-accent">Supplier Portal</Link></li>
+              <li><Link href="/admin/dashboard" prefetch={false} className="hover:text-accent">Compliance Officer</Link></li>
               <li><Link href="/register?role=supplier" className="hover:text-accent">Supplier Onboarding</Link></li>
             </ul>
           </div>

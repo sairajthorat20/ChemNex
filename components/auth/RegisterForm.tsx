@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Eye, EyeOff, Factory, FlaskConical } from 'lucide-react';
 import Button from '@/components/ui/Button';
@@ -11,7 +11,6 @@ import GoogleAuthModal from '@/components/auth/GoogleAuthModal';
 import ChemNexLogo from '@/components/ui/ChemNexLogo';
 
 export const RegisterForm: React.FC = () => {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const defaultRole = searchParams.get('role')?.toUpperCase() === 'SUPPLIER' ? 'SUPPLIER' : 'BUYER';
 
@@ -36,7 +35,7 @@ export const RegisterForm: React.FC = () => {
 
   const handleGoogleSuccess = (session: UserSession) => {
     setIsGoogleModalOpen(false);
-    router.push(`/onboarding?role=${role.toLowerCase()}&company=${encodeURIComponent(session.companyName)}`);
+    window.location.assign(`/onboarding?role=${role.toLowerCase()}&company=${encodeURIComponent(session.companyName)}`);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -69,7 +68,7 @@ export const RegisterForm: React.FC = () => {
             };
 
       setStoredSession(userSession);
-      router.push(`/onboarding?role=${role.toLowerCase()}&company=${encodeURIComponent(companyName)}`);
+      window.location.assign(`/onboarding?role=${role.toLowerCase()}&company=${encodeURIComponent(companyName)}`);
     } finally {
       setIsLoading(false);
     }

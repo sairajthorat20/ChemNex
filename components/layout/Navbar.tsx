@@ -86,7 +86,7 @@ export const Navbar: React.FC = () => {
     }
     clearStoredSession();
     setSession(null);
-    router.push('/');
+    window.location.assign('/');
   };
 
   const getDashboardHref = (role: 'BUYER' | 'SUPPLIER' | 'ADMIN') => {
@@ -188,6 +188,7 @@ export const Navbar: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Link
                   href={getDashboardHref(session.role)}
+                  prefetch={false}
                   className="flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/10 px-2.5 sm:px-3 py-1.5 rounded-md text-xs transition"
                 >
                   <div className="w-6 h-6 rounded-full bg-accent text-primary flex items-center justify-center font-bold text-[11px] shrink-0">
@@ -268,6 +269,7 @@ export const Navbar: React.FC = () => {
                 <>
                   <Link
                     href={getDashboardHref(session.role)}
+                    prefetch={false}
                     className="flex items-center justify-center gap-2 bg-accent text-primary font-bold text-xs uppercase py-2.5 rounded"
                   >
                     <LayoutDashboard className="w-4 h-4" />
