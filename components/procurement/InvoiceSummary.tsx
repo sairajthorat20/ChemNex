@@ -1,15 +1,22 @@
 'use client';
 
 import React from 'react';
-import { FileText, ClipboardList } from 'lucide-react';
+import { ClipboardList, Printer } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { showToast } from '@/components/ui/Toast';
 
 export const InvoiceSummary: React.FC = () => {
+  const handlePrintDocument = (docLabel: string) => {
+    showToast(`Preparing ${docLabel} print/PDF view...`, 'success', docLabel);
+    if (typeof window !== 'undefined') {
+      setTimeout(() => window.print(), 150);
+    }
+  };
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Left (7 Cols): Tax Invoice Breakdown */}
-      <section className="lg:col-span-7 bg-surface border border-outline rounded-lg p-6 space-y-5">
+      <section className="lg:col-span-7 bg-surface border border-outline rounded-lg p-6 space-y-5 print-invoice">
         <div className="flex items-center justify-between border-b border-outline pb-3">
           <div>
             <span className="text-[10px] font-mono uppercase text-secondary font-bold">
@@ -114,20 +121,20 @@ export const InvoiceSummary: React.FC = () => {
         </div>
 
         {/* Download Actions */}
-        <div className="pt-3 border-t border-outline flex flex-wrap gap-2">
+        <div className="pt-3 border-t border-outline flex flex-wrap gap-2 no-print">
           <Button
             variant="outline"
             size="sm"
-            onClick={() => showToast('Generating official Tax Invoice INV-ASC-2026-8841 PDF...', 'success', 'Tax Invoice')}
+            onClick={() => handlePrintDocument('Tax Invoice INV-ASC-2026-8841')}
             className="text-xs font-bold inline-flex items-center gap-1.5"
           >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Download Tax Invoice PDF</span>
+            <Printer className="w-3.5 h-3.5" />
+            <span>Print / Save Tax Invoice PDF</span>
           </Button>
           <Button
             variant="outline"
             size="sm"
-            onClick={() => showToast('Downloading Purchase Order PO-2026-4812 signed copy...', 'info', 'Purchase Order')}
+            onClick={() => handlePrintDocument('Purchase Order PO-2026-4812')}
             className="text-xs font-bold inline-flex items-center gap-1.5"
           >
             <ClipboardList className="w-3.5 h-3.5" />
@@ -137,7 +144,7 @@ export const InvoiceSummary: React.FC = () => {
       </section>
 
       {/* Right (5 Cols): Carrier & Vehicle Telemetry */}
-      <aside className="lg:col-span-5 bg-surface border border-outline rounded-lg p-6 space-y-4">
+      <aside className="lg:col-span-5 bg-surface border border-outline rounded-lg p-6 space-y-4 no-print">
         <div className="flex items-center justify-between border-b border-outline pb-3">
           <h2 className="text-base font-bold text-primary uppercase font-mono tracking-wider">
             Carrier &amp; Fleet Logistics

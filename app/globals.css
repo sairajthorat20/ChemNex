@@ -28,3 +28,22 @@ body {
 input[type='range'] {
   accent-color: #0B0B0C;
 }
+
+/* Clean PDF Print Layout for Tax Invoices & Purchase Orders */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #0B0B0C !important;
+  }
+
+  .print-invoice {
+    border: 1px solid #CBD5E1 !important;
+    box-shadow: none !important;
+  }
+}

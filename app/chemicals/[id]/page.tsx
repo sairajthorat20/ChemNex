@@ -3,8 +3,10 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { FileText, Microscope, Star } from 'lucide-react';
 import { sampleChemicals } from '@/lib/mock-data';
 import PurchaseEligibilityBox from '@/components/compliance/PurchaseEligibilityBox';
+import BulkQuoteCalculator from '@/components/marketplace/BulkQuoteCalculator';
 import { showToast } from '@/components/ui/Toast';
 
 interface PageProps {
@@ -15,7 +17,7 @@ interface PageProps {
 
 
 export default function ChemicalDetailPage({ params }: PageProps) {
-  const chemical = sampleChemicals.find((c) => c.id === params.id) || sampleChemicals[0];
+  const chemical = sampleChemicals.find((c) => c.id === params.id);
 
   if (!chemical) {
     notFound();
@@ -137,7 +139,9 @@ export default function ChemicalDetailPage({ params }: PageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 bg-surface-container-low border border-outline rounded flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">📄</span>
+                    <div className="w-9 h-9 rounded bg-surface border border-outline flex items-center justify-center text-primary shrink-0">
+                      <FileText className="w-4 h-4" />
+                    </div>
                     <div>
                       <h3 className="font-bold text-xs text-primary">Safety Data Sheet (SDS)</h3>
                       <p className="text-[11px] text-secondary">GHS 16-Section Compliant • 1.4 MB</p>
@@ -153,7 +157,9 @@ export default function ChemicalDetailPage({ params }: PageProps) {
 
                 <div className="p-4 bg-surface-container-low border border-outline rounded flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">🔬</span>
+                    <div className="w-9 h-9 rounded bg-surface border border-outline flex items-center justify-center text-primary shrink-0">
+                      <Microscope className="w-4 h-4" />
+                    </div>
                     <div>
                       <h3 className="font-bold text-xs text-primary">Certificate of Analysis (CoA)</h3>
                       <p className="text-[11px] text-secondary">Batch Assay &amp; Impurity Profile</p>
@@ -182,40 +188,8 @@ export default function ChemicalDetailPage({ params }: PageProps) {
 
           {/* Right Column (4 Cols): Commercial Pricing & Eligibility */}
           <div className="lg:col-span-4 space-y-6">
-            {/* Commercial Action Box */}
-            <div className="bg-surface border border-outline rounded-lg p-6 space-y-4 shadow-sm">
-              <div>
-                <span className="text-xs font-mono uppercase text-secondary font-bold">
-                  Indicative Commercial Price
-                </span>
-                <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-3xl font-black text-primary font-mono">
-                    ₹{chemical.indicativePrice}
-                  </span>
-                  <span className="text-xs text-secondary font-medium">
-                    / {chemical.moqUnit} (Ex-Works)
-                  </span>
-                </div>
-                <p className="text-[11px] text-slate-400 mt-1">
-                  GST applicable extra • Volume discounts on FCL / Tankers
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-outline space-y-2.5">
-                <Link
-                  href={`/buyer/rfqs?chemicalId=${chemical.id}`}
-                  className="w-full inline-flex items-center justify-center bg-accent text-primary text-xs uppercase font-extrabold py-3.5 rounded hover:bg-[#b5e227] transition-all shadow-md"
-                >
-                  Request Official Quotation
-                </Link>
-                <Link
-                  href="/compliance"
-                  className="w-full inline-flex items-center justify-center border border-outline text-primary text-xs font-bold py-2.5 rounded hover:bg-surface-container transition-colors"
-                >
-                  Verify Buyer Eligibility
-                </Link>
-              </div>
-            </div>
+            {/* Interactive Bulk Cost & 18% GST Estimator */}
+            <BulkQuoteCalculator chemical={chemical} />
 
             {/* Dynamic Purchase Eligibility Box */}
             <PurchaseEligibilityBox chemical={chemical} />
@@ -237,7 +211,10 @@ export default function ChemicalDetailPage({ params }: PageProps) {
               <div className="pt-2 border-t border-outline/50 grid grid-cols-2 gap-2 text-xs">
                 <div>
                   <span className="text-secondary text-[11px] block">Supplier Rating</span>
-                  <span className="font-bold text-primary">★ {chemical.supplier.rating} / 5.0</span>
+                  <span className="font-bold text-primary inline-flex items-center gap-1">
+                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                    <span>{chemical.supplier.rating} / 5.0</span>
+                  </span>
                 </div>
                 <div>
                   <span className="text-secondary text-[11px] block">Lead Time</span>

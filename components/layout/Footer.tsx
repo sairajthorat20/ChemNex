@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import ChemNexLogo from '@/components/ui/ChemNexLogo';
+import SystemHealthBadge from '@/components/layout/SystemHealthBadge';
 
 export const Footer: React.FC = () => {
   return (
@@ -63,10 +64,13 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom copyright */}
+        {/* Bottom copyright & live health badge */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>© {new Date().getFullYear()} ChemNex Technologies Pvt. Ltd. All rights reserved.</p>
-          <p className="font-mono text-[11px]">Cloud-Native Architecture • VIT CC Course Project</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <SystemHealthBadge />
+            <p className="font-mono text-[11px]">Cloud-Native Architecture • VIT CC Course Project</p>
+          </div>
         </div>
       </div>
     </footer>

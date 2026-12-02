@@ -1,131 +1,111 @@
 ---
-milestone: v1.0
-version: 1.0.0
-updated: 2026-11-30T17:37:00+05:30
+milestone: v3.0
+version: 3.0.0
+updated: 2026-12-02T18:42:00+05:30
 ---
 
 # Roadmap — ChemNex B2B Chemical Marketplace
 
-> **Current Phase:** 6 - Code Quality, Security Hardening & CodeRabbit Bug Fixes
+> **Current Phase:** 11 - Full-Stack Frontend-to-API Data Wiring  
 > **Status:** ready for execution
 
-## Must-Haves (from SPEC)
+## Must-Haves (Milestone v1.0 & v2.0 — Complete ✅)
 
-- [x] Next.js 14/15 App Router project structure with TypeScript, Tailwind CSS, PostgreSQL, and Prisma ORM.
-- [x] Complete multi-page design system implementing Midnight Black (`#0B0B0C`), Industrial Lime (`#C6F432`), and Slate Grey (`#475569`).
-- [x] Functional public storefront (Homepage, Marketplace with search/filters, Chemical Product Details with SDS/CoA).
-- [x] Dual-role authentication (Buyer vs Supplier) and KYC onboarding pipeline collecting Indian compliance data (GSTIN, PAN, licenses).
-- [x] Admin & Compliance review queue with approval/rejection workflows and audit logging.
+- [x] Next.js 14 App Router project structure with TypeScript, Tailwind CSS, PostgreSQL, and Prisma ORM.
+- [x] Complete multi-page design system implementing Midnight Black (`#0B0B0C`), Industrial Lime (`#C6F432`), and Slate Grey (`#475569`) with custom SVG logo (`app/icon.svg`) & `lucide-react` iconography.
+- [x] Functional public storefront (Homepage, Marketplace with search/filters/table/compare, Chemical Product Details with SDS/CoA).
+- [x] Dual-role authentication (Buyer vs Supplier + Google OAuth) and KYC onboarding pipeline collecting Indian compliance data (GSTIN, PAN, licenses).
+- [x] Admin & Compliance review queue with approval/rejection workflows and audit logging UI.
 - [x] Dynamic purchase eligibility compliance state machine (`Eligible`, `Pending`, `Restricted`).
-- [x] Commercial transaction lifecycle: RFQ submission, supplier quotation response, side-by-side quote comparison, Purchase Order issuance, tracking, and invoicing.
-- [x] Enterprise role-gated dashboards for Buyers, Suppliers, and Admins across all 14 required screens.
-- [ ] CodeRabbit automated code review, security sanitization, and edge-case fixes.
-- [ ] Live PostgreSQL database seeding script and real full-stack Next.js API route handlers.
-- [ ] AWS Cloud infrastructure integration (Amazon RDS PostgreSQL & Amazon S3 document storage).
-- [ ] GitHub Actions CI/CD workflow and production deployment on Vercel (`bom1` Mumbai region).
+- [x] Commercial transaction lifecycle UI: RFQ submission, supplier quotation response, side-by-side quote comparison, Purchase Order issuance, tracking, and invoicing.
+- [x] Enterprise role-gated dashboards with `PortalNavBar` and `Ctrl+K` quick CAS search.
+- [x] CodeRabbit automated code review, security sanitization, error boundaries, and toast notifications.
+- [x] Live PostgreSQL database seeding script (`prisma/seed.ts`) and full-stack Next.js API route handlers.
+- [x] AWS Cloud infrastructure integration (`lib/db-cloud.ts` & `lib/s3.ts`).
+- [x] GitHub Actions CI/CD workflow and production deployment on Vercel (`bom1` Mumbai region).
+
+## Must-Haves (Milestone v3.0 — Production Hardening & Full-Stack Wiring 🔄)
+
+- [x] Fix `Dockerfile` missing `public/` build error (`next.config.mjs` `output: 'standalone'`) and fix invalid chemical ID 404 handling.
+- [x] Interactive Bulk Price & 18% GST Calculator + `@media print` Tax Invoice PDF export + live `/api/health` badge.
+- [ ] Wire all UI screens (Marketplace, Add Chemical, RFQ, Quotations, Orders, Document Vault) to live `/api/*` endpoints.
+- [ ] Signed `httpOnly` server session cookies, Google OAuth DB upsert, `middleware.ts` RBAC guard, and server-side eligibility checks in `POST /api/rfqs`.
+- [ ] Admin verification & shipment milestone write APIs + presigned S3 downloads + dashboard SVG analytics charts.
+- [ ] Automated Vitest compliance unit tests and hardened CI pipeline (`npm run lint` + `npm test`).
 
 ---
 
-## Phases
+## Completed Phases (Milestone v1.0 & v2.0)
 
-### Phase 1: Foundation & Public Storefront
-**Status:** ✅ Complete  
-**Objective:** Establish Next.js App Router project architecture, design system component library, database connectivity (PostgreSQL + Prisma), and implement public-facing screens (Homepage, Marketplace, Product Details).  
-**Requirements:** REQ-01, REQ-02, REQ-03  
-
-**Plans:**
-- [x] Plan 1.1: Next.js + Tailwind + Prisma project scaffold and design token setup
-- [x] Plan 1.2: Public storefront implementation (Homepage, Marketplace with search/filter, Chemical Details)
-
----
-
-### Phase 2: Multi-Role Auth, Onboarding & Corporate KYC
-**Status:** ✅ Complete  
-**Objective:** Implement session-based authentication, user role partitioning (Buyer, Supplier, Admin), multi-step corporate KYC onboarding wizard, and Admin document verification queue.  
-**Depends on:** Phase 1  
-**Requirements:** REQ-04, REQ-05, REQ-06  
-
-**Plans:**
-- [x] Plan 2.1: Authentication system (Login, Registration, Forgot Password) & RBAC session handling
-- [x] Plan 2.2: Corporate KYC onboarding wizard (GSTIN/PAN/License upload) & Admin verification management
+### Phase 1: Foundation & Public Storefront — ✅ Complete (2/2)
+### Phase 2: Multi-Role Auth, Onboarding & Corporate KYC — ✅ Complete (2/2)
+### Phase 3: Chemical Catalog & Regulatory Compliance Engine — ✅ Complete (2/2)
+### Phase 4: Commercial Procurement Engine (RFQ & Orders) — ✅ Complete (2/2)
+### Phase 5: Enterprise Dashboards, System Integration & Polish — ✅ Complete (2/2)
+### Phase 6: Code Quality, Security Hardening & CodeRabbit Bug Fixes — ✅ Complete (1/1)
+### Phase 7: Live Database Layer & Full-Stack API Integration — ✅ Complete (2/2)
+### Phase 8: Amazon Web Services (AWS) Cloud Integration — ✅ Complete (1/1)
+### Phase 9: GitHub CI/CD Pipeline & Vercel Production Deployment — ✅ Complete (2/2)
 
 ---
 
-### Phase 3: Chemical Catalog & Regulatory Compliance Engine
+## Milestone v3.0 Phases (Next)
+
+### Phase 10: Container Fix, Product 404 Routing & Interactive Product UX
 **Status:** ✅ Complete  
-**Objective:** Build supplier chemical listing management (Add Chemical wizard with CAS specifications), faceted catalog search, and dynamic regulatory purchase eligibility engine (`Eligible`, `Pending`, `Restricted`).  
-**Depends on:** Phase 2  
-**Requirements:** REQ-07, REQ-08, REQ-09  
+**Objective:** Fix `Dockerfile` missing `public/` failure, fix dead `notFound()` in `/chemicals/[id]`, add live `/api/health` footer indicator, Bulk 18% GST Calculator, and printable Tax Invoice / PO export.  
+**Requirements:** REQ-17, REQ-18  
 
 **Plans:**
-- [x] Plan 3.1: Chemical catalog data models, supplier listing wizard, and document uploads (SDS/CoA)
-- [x] Plan 3.2: Regulatory compliance engine & purchase eligibility checker for restricted chemicals
+- [x] Plan 10.1: Fix `Dockerfile` standalone build, `/chemicals/[id]` 404 routing, and `/api/health` badge
+- [x] Plan 10.2: Bulk Landed Cost & 18% GST Calculator and printable Tax Invoice export
 
 ---
 
-### Phase 4: Commercial Procurement Engine (RFQ & Orders)
-**Status:** ✅ Complete  
-**Objective:** Deliver B2B procurement workflow: RFQ creation, supplier quotation bidding, multi-supplier quote comparison matrix, Purchase Order generation, shipment tracking timeline, and invoice views.  
-**Depends on:** Phase 3  
-**Requirements:** REQ-10, REQ-11, REQ-12, REQ-13  
+### Phase 11: Full-Stack Frontend-to-API Data Wiring
+**Status:** 📋 Planned  
+**Objective:** Connect all frontend views and wizards from static mock data to live `/api/chemicals`, `/api/rfqs`, `/api/quotations`, `/api/orders`, and `/api/documents/upload` endpoints.  
+**Depends on:** Phase 10  
+**Requirements:** REQ-19  
 
 **Plans:**
-- [x] Plan 4.1: RFQ submission flow, supplier quotation bidding, and quote comparison matrix
-- [x] Plan 4.2: Purchase Order issuance, shipment tracking timeline, and invoice generation
+- [ ] Plan 11.1: Wire Marketplace & Add Chemical Wizard to `/api/chemicals`
+- [ ] Plan 11.2: Wire RFQ, Quotation Comparison, Orders, and S3 Document Vault to `/api/*`
 
 ---
 
-### Phase 5: Enterprise Dashboards, System Integration & Polish
-**Status:** ✅ Complete  
-**Objective:** Finalize role-tailored dashboards for Buyers, Suppliers, and Admins; connect real-time KPIs, document expiry alerts, and audit logs; execute full end-to-end verification across all 14 screens.  
-**Depends on:** Phase 4  
-**Requirements:** REQ-14, REQ-15, REQ-16  
+### Phase 12: Server-Side Auth, RBAC Middleware & Compliance Enforcement
+**Status:** 📋 Planned  
+**Objective:** Replace client-only `localStorage` auth with signed `httpOnly` session cookies, persist Google OAuth users in Prisma, enforce RBAC in `middleware.ts`, and validate buyer permits server-side in `POST /api/rfqs`.  
+**Depends on:** Phase 11  
+**Requirements:** REQ-20, REQ-21, NFR-06  
 
 **Plans:**
-- [x] Plan 5.1: Complete Buyer, Supplier, and Admin dashboard views with live metrics and alerts
-- [x] Plan 5.2: Cloud Architecture documentation, Docker configuration, and end-to-end verification across all 14 screens
+- [ ] Plan 12.1: Signed `httpOnly` session cookies & Google OAuth DB persistence
+- [ ] Plan 12.2: RBAC Edge Middleware (`middleware.ts`) & server-side compliance enforcement
 
 ---
 
-### Phase 6: Code Quality, Security Hardening & CodeRabbit Bug Fixes
-**Status:** ✅ Complete  
-**Objective:** Systematic CodeRabbit code audit, input sanitization, error boundaries, and edge-case fixes across auth, statutory forms, and regulatory calculation formulas.  
-**Depends on:** Phase 5  
+### Phase 13: Admin Audit APIs, Logistics Telemetry & Dashboard Charts
+**Status:** 📋 Planned  
+**Objective:** Implement Admin KYC approval/rejection APIs with `AuditLog` persistence, Supplier shipment milestone updates, private S3 download presigned URLs, and responsive SVG dashboard analytics.  
+**Depends on:** Phase 12  
+**Requirements:** REQ-22, REQ-23  
 
 **Plans:**
-- [x] Plan 6.1: CodeRabbit static audit, input sanitization, and global error boundaries
+- [ ] Plan 13.1: Admin verification `AuditLog` API, shipment milestone API & S3 presigned downloads
+- [ ] Plan 13.2: Industrial SVG procurement & compliance analytics charts on all 3 dashboards
 
 ---
 
-### Phase 7: Live Database Layer & Full-Stack API Integration
-**Status:** ✅ Complete  
-**Objective:** Replace in-memory mock data with real Prisma PostgreSQL database queries, transactional database seeds, and Next.js Route Handlers.  
-**Depends on:** Phase 6  
+### Phase 14: Automated Testing & CI Pipeline Hardening
+**Status:** 📋 Planned  
+**Objective:** Add Vitest unit tests covering statutory regex/checksum validators & XSS sanitization, and update `.github/workflows/ci.yml` to enforce linting and tests on every push.  
+**Depends on:** Phase 11, Phase 12  
+**Requirements:** REQ-24, NFR-07  
 
 **Plans:**
-- [x] Plan 7.1: Live database seed script & connection pooling
-- [x] Plan 7.2: Full-stack Next.js API route handlers for Chemicals, RFQs, Quotes, and Orders
-
----
-
-### Phase 8: Amazon Web Services (AWS) Cloud Integration
-**Status:** ✅ Complete  
-**Objective:** Connect live Amazon RDS PostgreSQL database and configure Amazon S3 for Safety Data Sheet (SDS) and statutory compliance document storage with presigned URLs.  
-**Depends on:** Phase 7  
-
-**Plans:**
-- [x] Plan 8.1: AWS RDS PostgreSQL & Amazon S3 document storage client
-
----
-
-### Phase 9: GitHub CI/CD Pipeline & Vercel Production Deployment
-**Status:** ✅ Complete  
-**Objective:** Configure GitHub Actions with automated CodeRabbit code reviews, set up Vercel edge deployment in the Mumbai region (`bom1`), and author the comprehensive deployment guide.  
-**Depends on:** Phase 8  
-
-**Plans:**
-- [x] Plan 9.1: GitHub repository setup, CI/CD actions & CodeRabbit configuration
-- [x] Plan 9.2: Vercel deployment configuration & live domain publication
+- [ ] Plan 14.1: Vitest compliance test suite & hardened CI pipeline
 
 ---
 
@@ -133,24 +113,9 @@ updated: 2026-11-30T17:37:00+05:30
 
 | Phase | Status | Plans | Complete |
 |-------|--------|-------|----------|
-| 1. Foundation & Public Storefront | ✅ | 2/2 | 100% |
-| 2. Auth, Onboarding & KYC | ✅ | 2/2 | 100% |
-| 3. Catalog & Compliance Engine | ✅ | 2/2 | 100% |
-| 4. Commercial Procurement | ✅ | 2/2 | 100% |
-| 5. Dashboards & Polish | ✅ | 2/2 | 100% |
-| 6. CodeRabbit Review & Bug Fixes | ✅ | 1/1 | 100% |
-| 7. Live Database & API Layer | ✅ | 2/2 | 100% |
-| 8. AWS Cloud Infrastructure | ✅ | 1/1 | 100% |
-| 9. GitHub CI/CD & Vercel Deploy | ✅ | 2/2 | 100% |
-
----
-
-## Timeline
-
-| Phase | Started | Completed | Duration |
-|-------|---------|-----------|----------|
-| 1 | — | — | — |
-| 2 | — | — | — |
-| 3 | — | — | — |
-| 4 | — | — | — |
-| 5 | — | — | — |
+| 1–9 (Milestones v1.0 & v2.0) | ✅ | 16/16 | 100% |
+| 10. Container Fix & Interactive UX | ✅ | 2/2 | 100% |
+| 11. Frontend-to-API Data Wiring | 📋 | 0/2 | 0% |
+| 12. Server Auth, RBAC & Compliance | 📋 | 0/2 | 0% |
+| 13. Admin Audit, Logistics & Charts | 📋 | 0/2 | 0% |
+| 14. Automated Testing & CI Hardening | 📋 | 0/1 | 0% |

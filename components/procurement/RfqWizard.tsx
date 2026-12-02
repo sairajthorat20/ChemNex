@@ -17,12 +17,13 @@ export const RfqWizard: React.FC = () => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const chemId = params.get('chemicalId');
+    const qtyParam = params.get('qty');
     if (chemId) {
       const matched = sampleChemicals.find((c) => c.id === chemId);
       if (matched) {
         setChemicalName(`${matched.name} (${matched.grade})`);
         setCasNumber(matched.casNumber);
-        setQuantity(String(matched.moq));
+        setQuantity(qtyParam && Number(qtyParam) > 0 ? qtyParam : String(matched.moq));
         setUnit(matched.moqUnit.toUpperCase());
       }
     }
