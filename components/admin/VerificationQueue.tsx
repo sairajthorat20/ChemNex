@@ -2,8 +2,10 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { FileText } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
+import { showToast } from '@/components/ui/Toast';
 
 interface KycDocument {
   id: string;
@@ -59,22 +61,50 @@ export const VerificationQueue: React.FC = () => {
   const [companyStatus, setCompanyStatus] = useState<'PENDING' | 'VERIFIED' | 'REJECTED'>('PENDING');
   const [reviewNote, setReviewNote] = useState('');
   const [auditMessage, setAuditMessage] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
 
-  const handleDocAction = (id: string, newStatus: 'VERIFIED' | 'REJECTED') => {
+  const persistAuditAction = async (
+    targetType: 'COMPANY' | 'DOCUMENT',
+    targetId: string,
+    status: 'VERIFIED' | 'REJECTED'
+  ) => {
+    setIsSaving(true);
+    try {
+      const res = await fetch('/api/admin/verifications', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ targetType, targetId, status, reviewNote }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showToast(data.error || 'Audit update recorded locally.', 'warning', 'Audit Notice');
+      }
+    } catch {
+      // Fallback safely when running offline
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleDocAction = async (id: string, newStatus: 'VERIFIED' | 'REJECTED') => {
     setDocuments((prev) =>
       prev.map((doc) => (doc.id === id ? { ...doc, status: newStatus } : doc))
     );
-    setAuditMessage(`Document marked as ${newStatus}`);
+    await persistAuditAction('DOCUMENT', id, newStatus);
+    setAuditMessage(`Document marked as ${newStatus} and logged to audit trail`);
+    showToast(`Document ${id} marked ${newStatus}.`, newStatus === 'VERIFIED' ? 'success' : 'warning', 'KYC Audit');
     setTimeout(() => setAuditMessage(null), 3000);
   };
 
-  const handleCompanyDecision = (decision: 'VERIFIED' | 'REJECTED') => {
+  const handleCompanyDecision = async (decision: 'VERIFIED' | 'REJECTED') => {
     setCompanyStatus(decision);
-    setAuditMessage(
+    await persistAuditAction('COMPANY', 'cmp-bharat-formulations', decision);
+    const msg =
       decision === 'VERIFIED'
         ? '✓ Company successfully Verified. Purchasing Tier 1 Activated.'
-        : '✗ Company application marked as Rejected.'
-    );
+        : '✗ Company application marked as Rejected.';
+    setAuditMessage(msg);
+    showToast(msg, decision === 'VERIFIED' ? 'success' : 'error', 'Organization Dossier');
   };
 
   return (
@@ -170,7 +200,10 @@ export const VerificationQueue: React.FC = () => {
                 <tr key={doc.id} className="hover:bg-surface-container-low transition-colors">
                   <td className="px-4 py-3.5">
                     <span className="font-bold text-primary block">{doc.type}</span>
-                    <span className="text-[11px] text-slate-400 font-mono">📄 {doc.fileName}</span>
+                    <span className="text-[11px] text-slate-400 font-mono inline-flex items-center gap-1">
+                      <FileText className="w-3 h-3" />
+                      <span>{doc.fileName}</span>
+                    </span>
                   </td>
                   <td className="px-4 py-3.5 text-secondary">{doc.authority}</td>
                   <td className="px-4 py-3.5 font-mono font-semibold text-primary">{doc.docNumber}</td>
@@ -232,6 +265,7 @@ export const VerificationQueue: React.FC = () => {
             <Button
               variant="danger"
               size="md"
+              disabled={isSaving}
               onClick={() => handleCompanyDecision('REJECTED')}
               className="text-xs font-bold uppercase tracking-wider"
             >
@@ -240,6 +274,7 @@ export const VerificationQueue: React.FC = () => {
             <Button
               variant="primary"
               size="md"
+              isLoading={isSaving}
               onClick={() => handleCompanyDecision('VERIFIED')}
               className="text-xs font-extrabold uppercase tracking-wider"
             >

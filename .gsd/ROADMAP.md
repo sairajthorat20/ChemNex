@@ -6,7 +6,7 @@ updated: 2026-12-02T18:42:00+05:30
 
 # Roadmap — ChemNex B2B Chemical Marketplace
 
-> **Current Phase:** 13 - Admin Audit APIs, Logistics Telemetry & Dashboard Charts  
+> **Current Phase:** 14 - Automated Testing & CI Pipeline Hardening  
 > **Status:** ready for execution
 
 ## Must-Haves (Milestone v1.0 & v2.0 — Complete ✅)
@@ -30,7 +30,7 @@ updated: 2026-12-02T18:42:00+05:30
 - [x] Interactive Bulk Price & 18% GST Calculator + `@media print` Tax Invoice PDF export + live `/api/health` badge.
 - [x] Wire all UI screens (Marketplace, Add Chemical, RFQ, Quotations, Orders, Document Vault) to live `/api/*` endpoints.
 - [x] Signed `httpOnly` server session cookies, Google OAuth DB upsert, `middleware.ts` RBAC guard, and server-side eligibility checks in `POST /api/rfqs`.
-- [ ] Admin verification & shipment milestone write APIs + presigned S3 downloads + dashboard SVG analytics charts.
+- [x] Admin verification & shipment milestone write APIs + presigned S3 downloads + dashboard SVG analytics charts.
 - [ ] Automated Vitest compliance unit tests and hardened CI pipeline (`npm run lint` + `npm test`).
 
 ---
@@ -87,14 +87,14 @@ updated: 2026-12-02T18:42:00+05:30
 ---
 
 ### Phase 13: Admin Audit APIs, Logistics Telemetry & Dashboard Charts
-**Status:** 📋 Planned  
+**Status:** ✅ Complete  
 **Objective:** Implement Admin KYC approval/rejection APIs with `AuditLog` persistence, Supplier shipment milestone updates, private S3 download presigned URLs, and responsive SVG dashboard analytics.  
 **Depends on:** Phase 12  
 **Requirements:** REQ-22, REQ-23  
 
 **Plans:**
-- [ ] Plan 13.1: Admin verification `AuditLog` API, shipment milestone API & S3 presigned downloads
-- [ ] Plan 13.2: Industrial SVG procurement & compliance analytics charts on all 3 dashboards
+- [x] Plan 13.1: Admin verification `AuditLog` API, shipment milestone API & S3 presigned downloads
+- [x] Plan 13.2: Industrial SVG procurement & compliance analytics charts on all 3 dashboards
 
 ---
 
@@ -117,5 +117,5 @@ updated: 2026-12-02T18:42:00+05:30
 | 10. Container Fix & Interactive UX | ✅ | 2/2 | 100% |
 | 11. Frontend-to-API Data Wiring | ✅ | 2/2 | 100% |
 | 12. Server Auth, RBAC & Compliance | ✅ | 2/2 | 100% |
-| 13. Admin Audit, Logistics & Charts | 📋 | 0/2 | 0% |
+| 13. Admin Audit, Logistics & Charts | ✅ | 2/2 | 100% |
 | 14. Automated Testing & CI Hardening | 📋 | 0/1 | 0% |

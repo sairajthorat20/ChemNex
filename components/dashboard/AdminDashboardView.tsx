@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Badge from '@/components/ui/Badge';
+import { ComplianceBreakdownChart } from '@/components/dashboard/AnalyticsCharts';
 
 interface ComplianceActivity {
   id: string;
@@ -220,6 +221,9 @@ export const AdminDashboardView: React.FC = () => {
           <span className="text-[11px] text-secondary">Automated renewal notifications dispatched</span>
         </div>
       </section>
+
+      {/* Statutory Compliance Analytics */}
+      <ComplianceBreakdownChart />
 
       {/* Restricted Precursor Transactions Quarantine Table */}
       <section className="bg-surface border border-outline rounded-lg overflow-hidden">

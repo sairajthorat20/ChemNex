@@ -28,8 +28,24 @@ export async function middleware(request: NextRequest) {
   const rawToken = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(rawToken);
 
-  // Protect mutating API endpoints
+  // Protect mutating API endpoints and admin APIs
   if (pathname.startsWith('/api/')) {
+    if (pathname.startsWith('/api/admin')) {
+      if (!session) {
+        return NextResponse.json(
+          { success: false, error: 'Authentication required.' },
+          { status: 401 }
+        );
+      }
+      if (session.role !== 'ADMIN') {
+        return NextResponse.json(
+          { success: false, error: 'Admin access required.' },
+          { status: 403 }
+        );
+      }
+      return NextResponse.next();
+    }
+
     if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') {
       return NextResponse.next();
     }
@@ -104,6 +120,7 @@ export const config = {
     '/company/:path*',
     '/quotations/:path*',
     '/orders-tracking/:path*',
+    '/api/admin/:path*',
     '/api/chemicals/:path*',
     '/api/rfqs/:path*',
     '/api/quotations/:path*',

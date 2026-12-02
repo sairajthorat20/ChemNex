@@ -32,8 +32,8 @@
 - [x] Wire Marketplace, Add Chemical, RFQ, Quotations, Orders & S3 Vault UI to live `/api/*` routes `high` — Phase 11
 - [x] Implement signed `httpOnly` sessions, Google OAuth DB upsert & `middleware.ts` RBAC guard `high` — Phase 12
 - [x] Enforce purchase eligibility server-side in `POST /api/rfqs` `high` — Phase 12.2
-- [ ] Add `/api/admin/verifications`, `/api/orders/[id]/shipment` & presigned S3 download URLs `medium` — Phase 13.1
-- [ ] Add SVG analytics charts across Buyer, Supplier & Admin dashboards `low` — Phase 13.2
+- [x] Add `/api/admin/verifications`, `/api/orders/[id]/shipment` & presigned S3 download URLs `medium` — Phase 13.1
+- [x] Add SVG analytics charts across Buyer, Supplier & Admin dashboards `low` — Phase 13.2
 - [ ] Add Vitest unit tests (`tests/compliance.test.ts`) & lint/test CI gates `medium` — Phase 14.1
 
 ---

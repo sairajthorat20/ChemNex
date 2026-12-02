@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AlertTriangle } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import PortalNavBar from '@/components/layout/PortalNavBar';
+import { SectorSpendChart } from '@/components/dashboard/AnalyticsCharts';
 import { sampleChemicals } from '@/lib/mock-data';
 import { getStoredSession, UserSession } from '@/lib/session';
 
@@ -78,6 +79,9 @@ export const BuyerDashboardView: React.FC = () => {
           <span className="text-[11px] text-secondary">All statutory licenses active</span>
         </div>
       </section>
+
+      {/* Analytics Visualization */}
+      <SectorSpendChart />
 
       {/* Active Purchase Orders & Quotations Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

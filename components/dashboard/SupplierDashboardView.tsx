@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Badge from '@/components/ui/Badge';
 import PortalNavBar from '@/components/layout/PortalNavBar';
+import { SupplierRevenueChart } from '@/components/dashboard/AnalyticsCharts';
 import { sampleChemicals } from '@/lib/mock-data';
 import { showToast } from '@/components/ui/Toast';
 import { getStoredSession, UserSession } from '@/lib/session';
@@ -167,6 +168,9 @@ export const SupplierDashboardView: React.FC = () => {
           </div>
         </section>
       </div>
+
+      {/* Revenue & RFQ Win-Rate Analytics */}
+      <SupplierRevenueChart />
     </div>
   );
 };
