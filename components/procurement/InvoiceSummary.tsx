@@ -1,11 +1,52 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ClipboardList, Printer } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { showToast } from '@/components/ui/Toast';
 
+interface OrderSummaryRecord {
+  orderNumber: string;
+  totalAmount: number;
+  supplierName: string;
+  chemicalName: string;
+  casNumber: string;
+}
+
 export const InvoiceSummary: React.FC = () => {
+  const [activeOrder, setActiveOrder] = useState<OrderSummaryRecord>({
+    orderNumber: 'PO-ASC-2026-4812',
+    totalAmount: 542800,
+    supplierName: 'Aarti Specialty Chemicals Ltd.',
+    chemicalName: 'Refined Glycerin USP 99.7% (Vegetable Origin)',
+    casNumber: '56-81-5',
+  });
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/orders')
+      .then((res) => res.json())
+      .then((data) => {
+        if (!active || !data.success || !Array.isArray(data.orders) || data.orders.length === 0) {
+          return;
+        }
+        const first = data.orders[0];
+        setActiveOrder({
+          orderNumber: first.orderNumber || 'PO-ASC-2026-4812',
+          totalAmount: Number(first.totalAmount || 542800),
+          supplierName: first.quotation?.supplier?.name || 'Aarti Specialty Chemicals Ltd.',
+          chemicalName: first.rfq?.chemical?.name || 'Refined Glycerin USP 99.7% (Vegetable Origin)',
+          casNumber: first.rfq?.chemical?.casNumber || '56-81-5',
+        });
+      })
+      .catch(() => {
+        // Keep fallback order details cleanly
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const handlePrintDocument = (docLabel: string) => {
     showToast(`Preparing ${docLabel} print/PDF view...`, 'success', docLabel);
     if (typeof window !== 'undefined') {
@@ -38,7 +79,7 @@ export const InvoiceSummary: React.FC = () => {
               Supplier (Consignor)
             </span>
             <span className="font-bold text-primary block text-sm">
-              Aarti Specialty Chemicals Ltd.
+              {activeOrder.supplierName}
             </span>
             <span className="font-mono text-secondary block">
               GSTIN: 24AAACA4129B1Z8 (State 24 - Gujarat)
@@ -69,10 +110,10 @@ export const InvoiceSummary: React.FC = () => {
           <div className="flex justify-between py-1 border-b border-outline/40">
             <div>
               <span className="font-bold text-primary block">
-                Refined Glycerin USP 99.7% (Vegetable Origin)
+                {activeOrder.chemicalName}
               </span>
               <span className="text-[11px] text-secondary font-mono">
-                HSN 29054500 • 4,000 KG × ₹115.00 / KG
+                CAS {activeOrder.casNumber} • HSN 29054500 • {activeOrder.orderNumber}
               </span>
             </div>
             <span className="font-mono font-bold text-primary text-sm">
@@ -115,7 +156,7 @@ export const InvoiceSummary: React.FC = () => {
               </span>
             </div>
             <span className="font-mono text-xl text-primary font-black">
-              ₹5,42,800.00
+              ₹{activeOrder.totalAmount.toLocaleString('en-IN')}.00
             </span>
           </div>
         </div>

@@ -3,8 +3,9 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Zap, FileText, Microscope } from 'lucide-react';
+import { Zap, FileText, Microscope, AlertTriangle } from 'lucide-react';
 import Button from '@/components/ui/Button';
+import { showToast } from '@/components/ui/Toast';
 
 export const AddChemicalWizard: React.FC = () => {
   const router = useRouter();
@@ -26,6 +27,7 @@ export const AddChemicalWizard: React.FC = () => {
   const [requiresLicense, setRequiresLicense] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null);
 
   const handleAutofillIpa = () => {
     setName('Isopropyl Alcohol (IPA Electronic Grade)');
@@ -42,15 +44,51 @@ export const AddChemicalWizard: React.FC = () => {
     setPackagingType('200L Epoxy-Coated Steel Drums');
     setLeadTimeDays('4');
     setRequiresLicense(true);
+    setApiError(null);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setApiError(null);
+
+    try {
+      const res = await fetch('/api/chemicals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          iupacName,
+          casNumber,
+          category,
+          grade,
+          purity: parseFloat(purity),
+          moq: parseFloat(moq),
+          moqUnit,
+          stockQuantity: parseFloat(stockQuantity),
+          unitPrice: parseFloat(unitPrice),
+          hazardClass,
+          packagingType,
+          leadTimeDays: parseInt(leadTimeDays, 10),
+          requiresLicense,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        const errMsg = data.error || 'Failed to publish chemical listing.';
+        setApiError(errMsg);
+        showToast(errMsg, 'error', 'CAS / Validation Error');
+        return;
+      }
+      showToast(`${name} (CAS ${casNumber}) published to marketplace.`, 'success', 'Catalog Updated');
       setIsSubmitted(true);
-    }, 600);
+    } catch {
+      const errMsg = 'Network error while publishing chemical listing.';
+      setApiError(errMsg);
+      showToast(errMsg, 'error', 'Network Error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -81,6 +119,12 @@ export const AddChemicalWizard: React.FC = () => {
 
       {!isSubmitted ? (
         <form onSubmit={handleSubmit} className="bg-surface border border-outline rounded-lg p-6 sm:p-8 space-y-6">
+          {apiError && (
+            <div className="p-3.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 text-xs font-medium flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-rose-600" />
+              <span>{apiError}</span>
+            </div>
+          )}
           {/* Section 1: Chemical Identity */}
           <div>
             <h2 className="text-sm font-bold text-primary uppercase font-mono tracking-wider mb-4 pb-2 border-b border-outline">

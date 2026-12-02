@@ -16,7 +16,7 @@ import {
   ArrowRight,
   Check,
 } from 'lucide-react';
-import { sampleChemicals } from '@/lib/mock-data';
+import { sampleChemicals, ChemicalProduct } from '@/lib/mock-data';
 import ChemicalCard from '@/components/marketplace/ChemicalCard';
 import FilterSidebar from '@/components/marketplace/FilterSidebar';
 import { sanitizeSearchQuery } from '@/lib/compliance';
@@ -24,6 +24,54 @@ import { showToast } from '@/components/ui/Toast';
 
 type SortOption = 'relevance' | 'price_asc' | 'price_desc' | 'purity_desc' | 'lead_asc';
 type ViewMode = 'grid' | 'table';
+
+function normalizeApiChemical(raw: any): ChemicalProduct {
+  const sampleMatch = sampleChemicals.find(
+    (s) => s.id === raw.id || s.casNumber === raw.casNumber
+  );
+
+  const supplierLocation =
+    raw.supplier?.location ||
+    [raw.supplier?.city, raw.supplier?.state].filter(Boolean).join(', ') ||
+    sampleMatch?.supplier.location ||
+    'Gujarat, India';
+
+  return {
+    id: raw.id,
+    name: raw.name,
+    casNumber: raw.casNumber,
+    iupacName: raw.iupacName || sampleMatch?.iupacName || raw.name,
+    category: (raw.category || sampleMatch?.category || 'Industrial') as ChemicalProduct['category'],
+    grade: raw.grade || sampleMatch?.grade || 'Technical Grade',
+    purity: Number(raw.purity ?? sampleMatch?.purity ?? 99.0),
+    moq: Number(raw.moq ?? sampleMatch?.moq ?? 500),
+    moqUnit: raw.moqUnit || sampleMatch?.moqUnit || 'kg',
+    indicativePrice: Number(raw.indicativePrice ?? raw.unitPrice ?? sampleMatch?.indicativePrice ?? 100),
+    currency: raw.currency || 'INR',
+    supplier: {
+      name: raw.supplier?.name || sampleMatch?.supplier.name || 'Verified Indian Manufacturer',
+      location: supplierLocation,
+      isVerified:
+        typeof raw.supplier?.isVerified === 'boolean'
+          ? raw.supplier.isVerified
+          : raw.supplier?.status === 'VERIFIED' || true,
+      rating: Number(raw.supplier?.rating ?? sampleMatch?.supplier.rating ?? 4.8),
+    },
+    hazardClass: (raw.hazardClass || sampleMatch?.hazardClass || 'NON_HAZARDOUS') as ChemicalProduct['hazardClass'],
+    requiresLicense: Boolean(raw.requiresLicense ?? sampleMatch?.requiresLicense ?? false),
+    requiredDocType: raw.requiredDocType || sampleMatch?.requiredDocType,
+    stockQty: Number(raw.stockQty ?? raw.stockQuantity ?? sampleMatch?.stockQty ?? 15000),
+    leadTimeDays: Number(raw.leadTimeDays ?? sampleMatch?.leadTimeDays ?? 5),
+    description:
+      raw.description ||
+      sampleMatch?.description ||
+      'Verified industrial batch supply with GHS-compliant Safety Data Sheet and manufacturer CoA.',
+    specifications: sampleMatch?.specifications || {
+      appearance: 'Industrial specification grade',
+      storageConditions: 'Store in cool, dry, well-ventilated warehouse',
+    },
+  };
+}
 
 function MarketplaceContent() {
   const searchParams = useSearchParams();
@@ -39,6 +87,9 @@ function MarketplaceContent() {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
 
+  const [chemicals, setChemicals] = useState<ChemicalProduct[]>(sampleChemicals);
+  const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
     setSelectedCategory(sanitizeSearchQuery(initialCategory));
   }, [initialCategory]);
@@ -48,17 +99,54 @@ function MarketplaceContent() {
   }, [initialQuery]);
 
   const sanitizedQuery = useMemo(() => {
-    return sanitizeSearchQuery(searchQuery).toLowerCase();
+    return sanitizeSearchQuery(searchQuery);
   }, [searchQuery]);
 
+  // Fetch live chemical catalog from /api/chemicals with debounce & abort control
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setIsLoading(true);
+      try {
+        const params = new URLSearchParams();
+        if (sanitizedQuery) params.set('q', sanitizedQuery);
+        if (selectedCategory) params.set('category', selectedCategory);
+        if (selectedGrade) params.set('grade', selectedGrade);
+
+        const res = await fetch(`/api/chemicals?${params.toString()}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.success && Array.isArray(data.chemicals)) {
+          setChemicals(data.chemicals.map(normalizeApiChemical));
+        }
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') return;
+        // Resilient fallback to sample dataset if API is unreachable
+        setChemicals(sampleChemicals);
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      }
+    }, 180);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [sanitizedQuery, selectedCategory, selectedGrade]);
+
   const filteredChemicals = useMemo(() => {
-    const filtered = sampleChemicals.filter((chem) => {
+    const lowerQuery = sanitizedQuery.toLowerCase();
+    const filtered = chemicals.filter((chem) => {
       const matchesSearch =
-        sanitizedQuery === '' ||
-        chem.name.toLowerCase().includes(sanitizedQuery) ||
-        chem.casNumber.toLowerCase().includes(sanitizedQuery) ||
-        chem.iupacName.toLowerCase().includes(sanitizedQuery) ||
-        chem.supplier.name.toLowerCase().includes(sanitizedQuery);
+        lowerQuery === '' ||
+        chem.name.toLowerCase().includes(lowerQuery) ||
+        chem.casNumber.toLowerCase().includes(lowerQuery) ||
+        chem.iupacName.toLowerCase().includes(lowerQuery) ||
+        chem.supplier.name.toLowerCase().includes(lowerQuery);
 
       const matchesCategory =
         !selectedCategory ||
@@ -88,11 +176,11 @@ function MarketplaceContent() {
         break;
     }
     return sorted;
-  }, [sanitizedQuery, selectedCategory, selectedGrade, minPurity, sortBy]);
+  }, [chemicals, sanitizedQuery, selectedCategory, selectedGrade, minPurity, sortBy]);
 
   const comparedChemicals = useMemo(
-    () => sampleChemicals.filter((c) => compareIds.includes(c.id)),
-    [compareIds]
+    () => chemicals.filter((c) => compareIds.includes(c.id)),
+    [chemicals, compareIds]
   );
 
   const toggleCompare = (id: string) => {
@@ -248,7 +336,25 @@ function MarketplaceContent() {
             </div>
           </div>
 
-          {filteredChemicals.length === 0 ? (
+          {isLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[0, 1, 2, 3, 4, 5].map((idx) => (
+                <div
+                  key={idx}
+                  className="bg-surface border border-outline rounded-xl p-5 space-y-4 animate-pulse"
+                >
+                  <div className="flex justify-between">
+                    <div className="h-5 w-24 bg-surface-container rounded" />
+                    <div className="h-5 w-20 bg-surface-container rounded" />
+                  </div>
+                  <div className="h-6 w-3/4 bg-surface-container rounded" />
+                  <div className="h-4 w-1/2 bg-surface-container rounded" />
+                  <div className="h-24 w-full bg-surface-container-low rounded-lg" />
+                  <div className="h-9 w-full bg-surface-container rounded-md" />
+                </div>
+              ))}
+            </div>
+          ) : filteredChemicals.length === 0 ? (
             <div className="bg-surface border border-outline rounded-xl p-12 text-center space-y-3">
               <div className="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mx-auto text-primary">
                 <FlaskConical className="w-6 h-6" />

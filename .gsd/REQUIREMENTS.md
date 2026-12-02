@@ -39,7 +39,7 @@ Functional and non-functional requirements covering Milestone v1.0/v2.0 (Complet
 |----|-------------|--------|-------|--------|
 | **REQ-17** | Working standalone Docker container build (`Dockerfile` + `next.config.mjs`) and proper 404 route handling on `/chemicals/[id]`. | Code Audit | 10 | Complete |
 | **REQ-18** | Interactive Bulk 18% GST Calculator, `@media print` Tax Invoice/PO export, and live `/api/health` footer indicator. | UX Roadmap | 10 | Complete |
-| **REQ-19** | Live frontend-to-API integration across Marketplace, Add Chemical, RFQ, Quotations, Orders, and S3 Document Vault. | Code Audit | 11 | Planned |
+| **REQ-19** | Live frontend-to-API integration across Marketplace, Add Chemical, RFQ, Quotations, Orders, and S3 Document Vault. | Code Audit | 11 | Complete |
 | **REQ-20** | Signed `httpOnly` session cookie authentication (`/api/auth/*`) with Google OAuth Prisma `User` upsert. | Security Audit | 12 | Planned |
 | **REQ-21** | Server-side RBAC middleware (`middleware.ts`) and statutory purchase eligibility enforcement inside `POST /api/rfqs`. | Security Audit | 12 | Planned |
 | **REQ-22** | Admin KYC approval/rejection API persisting `AuditLog`, shipment milestone updates API, and presigned S3 download URLs. | API Gap Audit | 13 | Planned |

@@ -7,24 +7,23 @@ updated: 2026-12-02T18:42:00+05:30
 ## Current Position
 
 **Milestone:** v3.0 (Production Hardening, Full-Stack API Wiring & Enterprise UX)  
-**Phase:** Phase 10 - Complete (100%) | Next: Phase 11  
-**Status:** ready for Phase 11 execution  
-**Plan:** 10.2 Complete
+**Phase:** Phase 11 - Complete (100%) | Next: Phase 12  
+**Status:** ready for Phase 12 execution  
+**Plan:** 11.2 Complete
 
 ## Last Action
 
-Completed Phase 10 (Container Fix, Product 404 Routing & Interactive Product UX):
-- Added `next.config.mjs` (`output: 'standalone'`) and fixed `Dockerfile` missing `public/` directory copy error.
-- Removed `sampleChemicals[0]` fallback in `app/chemicals/[id]/page.tsx` so unknown chemical IDs trigger Next.js `notFound()`.
-- Created `components/layout/SystemHealthBadge.tsx` wired to `GET /api/health` in `Footer.tsx`.
-- Built `components/marketplace/BulkQuoteCalculator.tsx` (volume tier discount + 18% GST estimator) and wired `?qty=` prefill in `RfqWizard.tsx`.
-- Added `@media print` GST Tax Invoice & PO export via `window.print()` in `InvoiceSummary.tsx` & `app/globals.css`.
+Completed Phase 11 (Full-Stack Frontend-to-API Data Wiring):
+- Wired `app/marketplace/page.tsx` to `GET /api/chemicals` with debounced queries, abort control, loading skeletons, and resilient fallback.
+- Wired `components/supplier/AddChemicalWizard.tsx` to `POST /api/chemicals` with inline CAS Modulo-10 validation feedback.
+- Wired `components/procurement/RfqWizard.tsx` to `POST /api/rfqs`, `QuotationComparisonMatrix.tsx` to `GET /api/quotations` & `POST /api/orders`, and `InvoiceSummary.tsx` to `GET /api/orders`.
+- Wired `components/company/DocumentVault.tsx` file selection & presigned S3 upload flow to `POST /api/documents/upload`.
 
 ## Milestone Status
 
 - **Milestone v1.0 (Phases 1–5):** Complete (100%)
 - **Milestone v2.0 (Phases 6–9):** Complete (100%)
-- **Milestone v3.0 (Phases 10–14):** In Progress (2/9 plans executed)
+- **Milestone v3.0 (Phases 10–14):** In Progress (4/9 plans executed)
 
 ## Active Decisions
 

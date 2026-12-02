@@ -1,27 +1,92 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { MapPin } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
-import Button from '@/components/ui/Button';
 import { sampleRfqData, SupplierQuote } from '@/lib/procurement-data';
+import { showToast } from '@/components/ui/Toast';
 
 export const QuotationComparisonMatrix: React.FC = () => {
   const router = useRouter();
+  const [quotes, setQuotes] = useState<SupplierQuote[]>(sampleRfqData.quotes);
   const [selectedQuoteId, setSelectedQuoteId] = useState<string>('quote-1');
   const [isIssuingPo, setIsIssuingPo] = useState(false);
 
-  const selectedQuote = sampleRfqData.quotes.find((q) => q.id === selectedQuoteId) || sampleRfqData.quotes[0];
+  useEffect(() => {
+    let active = true;
+    fetch('/api/quotations')
+      .then((res) => res.json())
+      .then((data) => {
+        if (!active || !data.success || !Array.isArray(data.quotations) || data.quotations.length === 0) {
+          return;
+        }
+        const normalized: SupplierQuote[] = data.quotations.map((q: any, idx: number) => {
+          const fallback = sampleRfqData.quotes[idx] || sampleRfqData.quotes[0];
+          const qty = sampleRfqData.quantity;
+          const unitPrice = Number(q.unitPrice ?? fallback.unitPrice);
+          const baseAmount = Math.round(unitPrice * qty);
+          const gstAmount = Math.round(baseAmount * 0.18);
+          return {
+            id: q.id || fallback.id,
+            supplierName: q.supplier?.name || fallback.supplierName,
+            plantLocation: q.supplier?.city || fallback.plantLocation,
+            unitPrice,
+            deliveryTerms: q.deliveryTerms || fallback.deliveryTerms,
+            leadTimeDays: Number(q.leadTimeDays ?? fallback.leadTimeDays),
+            paymentTerms: q.paymentTerms || fallback.paymentTerms,
+            baseAmount,
+            gstAmount,
+            totalLandedCost: baseAmount + gstAmount,
+            isBestValue: idx === 0,
+            notes: q.notes || fallback.notes,
+          };
+        });
+        setQuotes(normalized);
+        setSelectedQuoteId(normalized[0].id);
+      })
+      .catch(() => {
+        // Retain fallback mock quotes cleanly
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const handleIssuePo = (quoteId: string) => {
+  const selectedQuote = quotes.find((q) => q.id === selectedQuoteId) || quotes[0];
+
+  const handleIssuePo = async (quoteId: string) => {
+    const targetQuote = quotes.find((q) => q.id === quoteId) || selectedQuote;
     setSelectedQuoteId(quoteId);
     setIsIssuingPo(true);
-    setTimeout(() => {
-      setIsIssuingPo(false);
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          rfqId: sampleRfqData.id,
+          quotationId: targetQuote.id,
+          quantity: sampleRfqData.quantity,
+          unitPrice: targetQuote.unitPrice,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showToast(data.error || 'Failed to issue Purchase Order.', 'error', 'Order Error');
+        return;
+      }
+      showToast(
+        `Purchase Order ${data.order?.orderNumber || ''} issued to ${targetQuote.supplierName}.`,
+        'success',
+        'PO Generated'
+      );
       router.push('/orders-tracking');
-    }, 600);
+    } catch {
+      showToast('Network error while generating Purchase Order.', 'error', 'Network Error');
+    } finally {
+      setIsIssuingPo(false);
+    }
   };
 
   return (
@@ -103,7 +168,7 @@ export const QuotationComparisonMatrix: React.FC = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-outline">
-              {sampleRfqData.quotes.map((quote) => (
+              {quotes.map((quote) => (
                 <tr
                   key={quote.id}
                   className={`transition-colors ${

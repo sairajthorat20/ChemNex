@@ -29,7 +29,7 @@
 - [x] Fix dead `notFound()` fallback in `app/chemicals/[id]/page.tsx` `high` — Phase 10.1
 - [x] Add live `/api/health` badge in footer & interactive Bulk 18% GST Calculator `medium` — Phase 10.1 / 10.2
 - [x] Implement printable `@media print` Tax Invoice & PO export in `InvoiceSummary.tsx` `medium` — Phase 10.2
-- [ ] Wire Marketplace, Add Chemical, RFQ, Quotations, Orders & S3 Vault UI to live `/api/*` routes `high` — Phase 11
+- [x] Wire Marketplace, Add Chemical, RFQ, Quotations, Orders & S3 Vault UI to live `/api/*` routes `high` — Phase 11
 - [ ] Implement signed `httpOnly` sessions, Google OAuth DB upsert & `middleware.ts` RBAC guard `high` — Phase 12
 - [ ] Enforce purchase eligibility server-side in `POST /api/rfqs` `high` — Phase 12.2
 - [ ] Add `/api/admin/verifications`, `/api/orders/[id]/shipment` & presigned S3 download URLs `medium` — Phase 13.1

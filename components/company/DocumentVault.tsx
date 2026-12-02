@@ -15,6 +15,7 @@ interface DocumentRecord {
   validUntil: string;
   status: 'ACTIVE' | 'EXPIRING_SOON' | 'EXPIRED';
   fileSize: string;
+  fileUrl?: string;
 }
 
 const initialRecords: DocumentRecord[] = [
@@ -65,21 +66,81 @@ export const DocumentVault: React.FC = () => {
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [newDocType, setNewDocType] = useState('Safety Audit Certificate');
   const [newDocNumber, setNewDocNumber] = useState('PESO/EXP/2026/8410');
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
 
-  const handleUploadSubmit = (e: React.FormEvent) => {
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      showToast('File exceeds 10 MB S3 upload limit.', 'error', 'File Too Large');
+      return;
+    }
+    setSelectedFile(file);
+  };
+
+  const handleUploadSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const newDoc: DocumentRecord = {
-      id: `doc-${Date.now()}`,
-      name: newDocType,
-      type: 'Statutory Permit',
-      docNumber: newDocNumber,
-      issuingAuthority: 'Petroleum & Explosives Safety Org (PESO)',
-      validUntil: '30-Nov-2029',
-      status: 'ACTIVE',
-      fileSize: '2.4 MB',
-    };
-    setDocs([newDoc, ...docs]);
-    setShowUploadModal(false);
+    setIsUploading(true);
+
+    const filename = selectedFile?.name || `${newDocType.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.pdf`;
+    const contentType = selectedFile?.type || 'application/pdf';
+
+    try {
+      const res = await fetch('/api/documents/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          filename,
+          contentType,
+          folder: 'kyc_documents',
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showToast(data.error || 'Failed to authorize S3 upload.', 'error', 'Upload Error');
+        return;
+      }
+
+      if (selectedFile && data.uploadUrl && !data.isSimulated) {
+        const putRes = await fetch(data.uploadUrl, {
+          method: 'PUT',
+          headers: { 'Content-Type': contentType },
+          body: selectedFile,
+        });
+        if (!putRes.ok) {
+          showToast('S3 bucket upload failed.', 'error', 'S3 Upload Error');
+          return;
+        }
+      }
+
+      const sizeMb = selectedFile ? `${(selectedFile.size / (1024 * 1024)).toFixed(1)} MB` : '1.4 MB';
+      const newDoc: DocumentRecord = {
+        id: `doc-${Date.now()}`,
+        name: newDocType,
+        type: 'Statutory Permit',
+        docNumber: newDocNumber,
+        issuingAuthority: 'Petroleum & Explosives Safety Org (PESO)',
+        validUntil: '30-Nov-2029',
+        status: 'ACTIVE',
+        fileSize: sizeMb,
+        fileUrl: data.publicUrl,
+      };
+      setDocs([newDoc, ...docs]);
+      setSelectedFile(null);
+      setShowUploadModal(false);
+      showToast(
+        data.isSimulated
+          ? `${filename} authorized & logged to vault (simulated S3 mode).`
+          : `${filename} encrypted & uploaded to AWS S3 Vault.`,
+        'success',
+        'Document Stored'
+      );
+    } catch {
+      showToast('Network error while uploading statutory document.', 'error', 'Network Error');
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   return (
@@ -196,8 +257,14 @@ export const DocumentVault: React.FC = () => {
                   </td>
                   <td className="px-4 py-3.5 text-right space-x-2">
                     <button
-                      onClick={() => showToast(`Opening statutory vault copy: ${doc.name}`, 'info', 'Document Vault')}
-                      className="text-xs font-bold text-primary hover:text-accent underline"
+                      onClick={() => {
+                        if (doc.fileUrl && !doc.fileUrl.includes('simulated')) {
+                          window.open(doc.fileUrl, '_blank', 'noopener,noreferrer');
+                        } else {
+                          showToast(`Opening statutory vault copy: ${doc.name}`, 'info', 'Document Vault');
+                        }
+                      }}
+                      className="text-xs font-bold text-primary hover:underline"
                     >
                       View PDF
                     </button>
@@ -248,11 +315,23 @@ export const DocumentVault: React.FC = () => {
               </label>
 
               <label className="flex flex-col gap-1.5">
-                <span className="font-bold text-primary">Attach Scanned PDF (Max 15MB)</span>
-                <div className="border-2 border-dashed border-outline rounded-lg p-5 text-center cursor-pointer hover:border-primary">
+                <span className="font-bold text-primary">Attach Scanned PDF / Image (Max 10MB)</span>
+                <div className="border-2 border-dashed border-outline rounded-lg p-5 text-center cursor-pointer hover:border-primary relative">
+                  <input
+                    type="file"
+                    accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
+                    onChange={handleFileChange}
+                    className="absolute inset-0 opacity-0 cursor-pointer"
+                  />
                   <FileText className="w-6 h-6 text-primary mx-auto mb-1.5" />
-                  <span className="text-xs text-primary font-bold">Click to select PDF or drag and drop</span>
-                  <span className="text-[11px] text-secondary block mt-0.5">Signed statutory copy with official seal</span>
+                  <span className="text-xs text-primary font-bold block">
+                    {selectedFile ? selectedFile.name : 'Click to select PDF or image'}
+                  </span>
+                  <span className="text-[11px] text-secondary block mt-0.5">
+                    {selectedFile
+                      ? `${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB ready for S3 upload`
+                      : 'Signed statutory copy with official seal'}
+                  </span>
                 </div>
               </label>
 
@@ -260,7 +339,7 @@ export const DocumentVault: React.FC = () => {
                 <Button variant="outline" size="sm" type="button" onClick={() => setShowUploadModal(false)}>
                   Cancel
                 </Button>
-                <Button variant="primary" size="sm" type="submit" className="font-bold">
+                <Button variant="primary" size="sm" type="submit" isLoading={isUploading} className="font-bold">
                   Save to Vault
                 </Button>
               </div>

@@ -6,7 +6,7 @@ updated: 2026-12-02T18:42:00+05:30
 
 # Roadmap — ChemNex B2B Chemical Marketplace
 
-> **Current Phase:** 11 - Full-Stack Frontend-to-API Data Wiring  
+> **Current Phase:** 12 - Server-Side Auth, RBAC Middleware & Compliance Enforcement  
 > **Status:** ready for execution
 
 ## Must-Haves (Milestone v1.0 & v2.0 — Complete ✅)
@@ -28,7 +28,7 @@ updated: 2026-12-02T18:42:00+05:30
 
 - [x] Fix `Dockerfile` missing `public/` build error (`next.config.mjs` `output: 'standalone'`) and fix invalid chemical ID 404 handling.
 - [x] Interactive Bulk Price & 18% GST Calculator + `@media print` Tax Invoice PDF export + live `/api/health` badge.
-- [ ] Wire all UI screens (Marketplace, Add Chemical, RFQ, Quotations, Orders, Document Vault) to live `/api/*` endpoints.
+- [x] Wire all UI screens (Marketplace, Add Chemical, RFQ, Quotations, Orders, Document Vault) to live `/api/*` endpoints.
 - [ ] Signed `httpOnly` server session cookies, Google OAuth DB upsert, `middleware.ts` RBAC guard, and server-side eligibility checks in `POST /api/rfqs`.
 - [ ] Admin verification & shipment milestone write APIs + presigned S3 downloads + dashboard SVG analytics charts.
 - [ ] Automated Vitest compliance unit tests and hardened CI pipeline (`npm run lint` + `npm test`).
@@ -63,14 +63,14 @@ updated: 2026-12-02T18:42:00+05:30
 ---
 
 ### Phase 11: Full-Stack Frontend-to-API Data Wiring
-**Status:** 📋 Planned  
+**Status:** ✅ Complete  
 **Objective:** Connect all frontend views and wizards from static mock data to live `/api/chemicals`, `/api/rfqs`, `/api/quotations`, `/api/orders`, and `/api/documents/upload` endpoints.  
 **Depends on:** Phase 10  
 **Requirements:** REQ-19  
 
 **Plans:**
-- [ ] Plan 11.1: Wire Marketplace & Add Chemical Wizard to `/api/chemicals`
-- [ ] Plan 11.2: Wire RFQ, Quotation Comparison, Orders, and S3 Document Vault to `/api/*`
+- [x] Plan 11.1: Wire Marketplace & Add Chemical Wizard to `/api/chemicals`
+- [x] Plan 11.2: Wire RFQ, Quotation Comparison, Orders, and S3 Document Vault to `/api/*`
 
 ---
 
@@ -115,7 +115,7 @@ updated: 2026-12-02T18:42:00+05:30
 |-------|--------|-------|----------|
 | 1–9 (Milestones v1.0 & v2.0) | ✅ | 16/16 | 100% |
 | 10. Container Fix & Interactive UX | ✅ | 2/2 | 100% |
-| 11. Frontend-to-API Data Wiring | 📋 | 0/2 | 0% |
+| 11. Frontend-to-API Data Wiring | ✅ | 2/2 | 100% |
 | 12. Server Auth, RBAC & Compliance | 📋 | 0/2 | 0% |
 | 13. Admin Audit, Logistics & Charts | 📋 | 0/2 | 0% |
 | 14. Automated Testing & CI Hardening | 📋 | 0/1 | 0% |

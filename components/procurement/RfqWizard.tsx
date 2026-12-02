@@ -3,11 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { AlertTriangle } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { sampleChemicals } from '@/lib/mock-data';
+import { showToast } from '@/components/ui/Toast';
 
 export const RfqWizard: React.FC = () => {
   const router = useRouter();
+  const [chemicalId, setChemicalId] = useState('chem-001');
   const [chemicalName, setChemicalName] = useState('Refined Glycerin 99.7% (USP / Pharma)');
   const [casNumber, setCasNumber] = useState('56-81-5');
   const [quantity, setQuantity] = useState('4000');
@@ -21,6 +24,7 @@ export const RfqWizard: React.FC = () => {
     if (chemId) {
       const matched = sampleChemicals.find((c) => c.id === chemId);
       if (matched) {
+        setChemicalId(matched.id);
         setChemicalName(`${matched.name} (${matched.grade})`);
         setCasNumber(matched.casNumber);
         setQuantity(qtyParam && Number(qtyParam) > 0 ? qtyParam : String(matched.moq));
@@ -35,14 +39,49 @@ export const RfqWizard: React.FC = () => {
   const [specialInstructions, setSpecialInstructions] = useState('Batch CoA required with DEG/EG test report under GC-FID method.');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [createdRfqId, setCreatedRfqId] = useState('RFQ-9921');
+  const [apiError, setApiError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setApiError(null);
+
+    const pincodeMatch = deliveryLocation.match(/\b\d{6}\b/);
+    const deliveryPincode = pincodeMatch ? pincodeMatch[0] : '401506';
+
+    try {
+      const res = await fetch('/api/rfqs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chemicalId,
+          quantity: parseFloat(quantity),
+          unit: unit.toLowerCase(),
+          deliveryPincode,
+          requiredByDate: targetDeliveryDate,
+          notes: `${packagingPreference} • ${paymentTerms} • ${specialInstructions}`,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        const errMsg = data.error || 'Failed to submit RFQ.';
+        setApiError(errMsg);
+        showToast(errMsg, 'error', 'RFQ Validation Error');
+        return;
+      }
+      if (data.rfq?.id) {
+        setCreatedRfqId(data.rfq.id);
+      }
+      showToast('RFQ broadcasted to verified chemical suppliers.', 'success', 'RFQ Dispatched');
       setIsSubmitted(true);
-    }, 600);
+    } catch {
+      const errMsg = 'Network error while submitting RFQ.';
+      setApiError(errMsg);
+      showToast(errMsg, 'error', 'Network Error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -70,6 +109,12 @@ export const RfqWizard: React.FC = () => {
 
       {!isSubmitted ? (
         <form onSubmit={handleSubmit} className="bg-surface border border-outline rounded-lg p-6 sm:p-8 space-y-6">
+          {apiError && (
+            <div className="p-3.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 text-xs font-medium flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-rose-600" />
+              <span>{apiError}</span>
+            </div>
+          )}
           {/* Chemical details */}
           <div>
             <h2 className="text-sm font-bold text-primary uppercase font-mono tracking-wider mb-4 pb-2 border-b border-outline">
@@ -214,7 +259,7 @@ export const RfqWizard: React.FC = () => {
             RFQ Dispatched to Verified Suppliers
           </h2>
           <p className="text-xs text-secondary leading-relaxed">
-            Your quotation request <strong className="text-primary font-mono">RFQ-9921</strong> for {quantity} {unit} of {chemicalName} has been routed to 3 verified chemical manufacturers in the Gujarat &amp; Maharashtra industrial corridors.
+            Your quotation request <strong className="text-primary font-mono">{createdRfqId}</strong> for {quantity} {unit} of {chemicalName} has been routed to 3 verified chemical manufacturers in the Gujarat &amp; Maharashtra industrial corridors.
           </p>
           <div className="pt-4 flex justify-center gap-3">
             <Button
