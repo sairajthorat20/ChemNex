@@ -12,7 +12,7 @@ services:
     environment:
       - NODE_ENV=production
       - DATABASE_URL=postgresql://chemnex_admin:ChemNexSecure2026!@chemnex-postgres:5432/chemnex_db?schema=public
-      - NEXTAUTH_SECRET=chemnex-cloud-computing-jwt-secret-key-2026
+      - NEXTAUTH_SECRET=chemnex-cloud-computing-jwt-secret-key-2026-vit
       - NEXTAUTH_URL=http://localhost:3000
     depends_on:
       chemnex-postgres:

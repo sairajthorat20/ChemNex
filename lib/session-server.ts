@@ -36,7 +36,14 @@ export async function getServerSession(
   return verifySessionToken(rawToken);
 }
 
-function shouldUseSecureCookie(): boolean {
+function shouldUseSecureCookie(request?: NextRequest): boolean {
+  if (request) {
+    const forwardedProto = request.headers.get('x-forwarded-proto');
+    if (forwardedProto) {
+      return forwardedProto.split(',')[0].trim() === 'https';
+    }
+    return request.nextUrl.protocol === 'https:';
+  }
   const configuredUrl = process.env.NEXTAUTH_URL || process.env.NEXT_PUBLIC_APP_URL || '';
   if (configuredUrl.startsWith('https://')) return true;
   if (configuredUrl.startsWith('http://')) return false;
@@ -45,24 +52,28 @@ function shouldUseSecureCookie(): boolean {
 
 export async function attachSessionCookie(
   response: NextResponse,
-  user: Omit<SignedSessionPayload, 'exp'>
+  user: Omit<SignedSessionPayload, 'exp'>,
+  request?: NextRequest
 ): Promise<NextResponse> {
   const token = await signSessionToken(user);
   response.cookies.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: shouldUseSecureCookie(),
+    secure: shouldUseSecureCookie(request),
     maxAge: 60 * 60 * 24 * 7,
     path: '/',
   });
   return response;
 }
 
-export function clearSessionCookie(response: NextResponse): NextResponse {
+export function clearSessionCookie(
+  response: NextResponse,
+  request?: NextRequest
+): NextResponse {
   response.cookies.set(SESSION_COOKIE_NAME, '', {
     httpOnly: true,
     sameSite: 'lax',
-    secure: shouldUseSecureCookie(),
+    secure: shouldUseSecureCookie(request),
     maxAge: 0,
     path: '/',
   });

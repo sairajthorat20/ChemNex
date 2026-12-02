@@ -71,6 +71,7 @@ export const LoginForm: React.FC = () => {
     try {
       const res = await fetch('/api/auth/login', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email,
@@ -94,7 +95,11 @@ export const LoginForm: React.FC = () => {
           ? new URLSearchParams(window.location.search).get('next')
           : null;
       const safeNext =
-        nextParam && nextParam.startsWith('/') && !nextParam.startsWith('//')
+        nextParam &&
+        nextParam.startsWith('/') &&
+        !nextParam.startsWith('//') &&
+        !nextParam.startsWith('/login') &&
+        !nextParam.startsWith('/register')
           ? nextParam
           : null;
 

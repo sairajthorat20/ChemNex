@@ -99,7 +99,7 @@ export async function GET(request: NextRequest) {
     const redirectTarget = role === 'SUPPLIER' ? '/supplier/dashboard' : '/buyer/dashboard';
     const response = NextResponse.redirect(new URL(redirectTarget, request.url));
 
-    await attachSessionCookie(response, sessionUser);
+    await attachSessionCookie(response, sessionUser, request);
     return response;
   } catch (err) {
     console.error('Google Auth callback error:', err);

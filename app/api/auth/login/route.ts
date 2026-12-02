@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
       user: userRecord,
     });
 
-    await attachSessionCookie(response, userRecord);
+    await attachSessionCookie(response, userRecord, request);
     return response;
   } catch (error) {
     console.error('Login error:', error);

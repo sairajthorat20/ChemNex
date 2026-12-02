@@ -99,7 +99,7 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     );
 
-    await attachSessionCookie(response, userRecord);
+    await attachSessionCookie(response, userRecord, request);
     return response;
   } catch (error) {
     console.error('Registration error:', error);
