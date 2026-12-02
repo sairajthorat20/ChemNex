@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { FileText, ClipboardList } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { showToast } from '@/components/ui/Toast';
 
@@ -118,17 +119,19 @@ export const InvoiceSummary: React.FC = () => {
             variant="outline"
             size="sm"
             onClick={() => showToast('Generating official Tax Invoice INV-ASC-2026-8841 PDF...', 'success', 'Tax Invoice')}
-            className="text-xs font-bold"
+            className="text-xs font-bold inline-flex items-center gap-1.5"
           >
-            📄 Download Tax Invoice PDF
+            <FileText className="w-3.5 h-3.5" />
+            <span>Download Tax Invoice PDF</span>
           </Button>
           <Button
             variant="outline"
             size="sm"
             onClick={() => showToast('Downloading Purchase Order PO-2026-4812 signed copy...', 'info', 'Purchase Order')}
-            className="text-xs font-bold"
+            className="text-xs font-bold inline-flex items-center gap-1.5"
           >
-            📋 Download Purchase Order (PO)
+            <ClipboardList className="w-3.5 h-3.5" />
+            <span>Download Purchase Order (PO)</span>
           </Button>
         </div>
       </section>

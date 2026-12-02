@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { AlertTriangle, FileText } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { showToast } from '@/components/ui/Toast';
@@ -129,7 +130,7 @@ export const DocumentVault: React.FC = () => {
       {docs.some((d) => d.status === 'EXPIRING_SOON') && (
         <div className="bg-amber-50 border border-amber-300 rounded-lg p-4 flex items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-3">
-            <span className="text-xl">⚠️</span>
+            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
             <div>
               <p className="font-bold text-amber-900">
                 Action Required: Poison License (Class A) Expiring Soon
@@ -249,7 +250,7 @@ export const DocumentVault: React.FC = () => {
               <label className="flex flex-col gap-1.5">
                 <span className="font-bold text-primary">Attach Scanned PDF (Max 15MB)</span>
                 <div className="border-2 border-dashed border-outline rounded-lg p-5 text-center cursor-pointer hover:border-primary">
-                  <span className="text-2xl block mb-1">📄</span>
+                  <FileText className="w-6 h-6 text-primary mx-auto mb-1.5" />
                   <span className="text-xs text-primary font-bold">Click to select PDF or drag and drop</span>
                   <span className="text-[11px] text-secondary block mt-0.5">Signed statutory copy with official seal</span>
                 </div>

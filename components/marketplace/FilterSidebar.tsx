@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { ShieldCheck } from 'lucide-react';
 
 interface FilterSidebarProps {
   selectedCategory: string;
@@ -133,7 +134,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
       {/* Regulatory Badge */}
       <div className="pt-4 border-t border-outline text-xs text-secondary space-y-1.5">
         <div className="flex items-center gap-1.5 text-primary font-bold">
-          <span>🛡️</span>
+          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>Verified Sourcing</span>
         </div>
         <p className="text-[11px] leading-relaxed text-slate-500">

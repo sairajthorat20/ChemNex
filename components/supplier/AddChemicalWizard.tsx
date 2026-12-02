@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { Zap, FileText, Microscope } from 'lucide-react';
 import Button from '@/components/ui/Button';
 
 export const AddChemicalWizard: React.FC = () => {
@@ -71,9 +72,10 @@ export const AddChemicalWizard: React.FC = () => {
         <button
           type="button"
           onClick={handleAutofillIpa}
-          className="text-xs font-mono font-bold bg-surface-container hover:bg-surface-container-high px-3 py-1.5 rounded border border-outline text-secondary self-start"
+          className="inline-flex items-center gap-1.5 text-xs font-mono font-bold bg-surface-container hover:bg-surface-container-high px-3 py-1.5 rounded border border-outline text-secondary self-start"
         >
-          ⚡ Auto-fill IPA Sample
+          <Zap className="w-3.5 h-3.5 text-amber-600" />
+          <span>Auto-fill IPA Sample</span>
         </button>
       </div>
 
@@ -278,7 +280,9 @@ export const AddChemicalWizard: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
               <div className="p-4 border border-outline rounded-lg flex items-center justify-between bg-surface-container-low text-xs">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-xl">📄</span>
+                  <div className="w-8 h-8 rounded bg-surface border border-outline flex items-center justify-center text-primary shrink-0">
+                    <FileText className="w-4 h-4" />
+                  </div>
                   <div>
                     <span className="font-bold text-primary block">Safety Data Sheet (SDS)</span>
                     <span className="text-[11px] text-emerald-700 font-medium">
@@ -297,7 +301,9 @@ export const AddChemicalWizard: React.FC = () => {
 
               <div className="p-4 border border-outline rounded-lg flex items-center justify-between bg-surface-container-low text-xs">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-xl">🔬</span>
+                  <div className="w-8 h-8 rounded bg-surface border border-outline flex items-center justify-center text-primary shrink-0">
+                    <Microscope className="w-4 h-4" />
+                  </div>
                   <div>
                     <span className="font-bold text-primary block">Certificate of Analysis (CoA)</span>
                     <span className="text-[11px] text-emerald-700 font-medium">

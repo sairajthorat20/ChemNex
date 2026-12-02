@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { AlertOctagon } from 'lucide-react';
 
 export default function GlobalError({
   error,
@@ -13,8 +14,8 @@ export default function GlobalError({
     <html lang="en">
       <body className="bg-slate-900 text-white min-h-screen flex items-center justify-center p-6 font-sans">
         <div className="max-w-md w-full bg-slate-800 border border-slate-700 rounded-2xl p-8 shadow-2xl text-center space-y-4">
-          <div className="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl font-bold">
-            🚨
+          <div className="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto">
+            <AlertOctagon className="w-6 h-6" />
           </div>
           <h1 className="text-xl font-bold">Critical Application Error</h1>
           <p className="text-xs text-slate-300">

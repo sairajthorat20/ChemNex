@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { Cloud, ShieldCheck, MapPin } from 'lucide-react';
 
 export default function AboutPage() {
   return (
@@ -26,15 +27,18 @@ export default function AboutPage() {
             <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
               ChemNex is an enterprise-grade digital chemical trading and regulatory compliance platform engineered for Indian manufacturers, pharmaceutical formulators, and specialty chemical producers.
             </p>
-            <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono">
-              <span className="bg-white/10 px-3 py-1.5 rounded text-slate-200">
-                ⚡ Cloud-Native Architecture
+            <div className="pt-2 flex flex-wrap gap-3 text-xs font-mono">
+              <span className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded text-slate-200">
+                <Cloud className="w-3.5 h-3.5 text-accent" />
+                <span>Cloud-Native Architecture</span>
               </span>
-              <span className="bg-white/10 px-3 py-1.5 rounded text-slate-200">
-                🛡️ Statutory Regulatory Gatekeeping
+              <span className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded text-slate-200">
+                <ShieldCheck className="w-3.5 h-3.5 text-accent" />
+                <span>Statutory Regulatory Gatekeeping</span>
               </span>
-              <span className="bg-white/10 px-3 py-1.5 rounded text-slate-200">
-                🇮🇳 Designed for Indian Chemical Hubs
+              <span className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded text-slate-200">
+                <MapPin className="w-3.5 h-3.5 text-accent" />
+                <span>Designed for Indian Chemical Hubs</span>
               </span>
             </div>
           </div>

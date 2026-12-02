@@ -2,6 +2,7 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
+import { AlertTriangle } from 'lucide-react';
 
 export default function ErrorBoundary({
   error,
@@ -17,8 +18,8 @@ export default function ErrorBoundary({
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-6 bg-surface-container-low">
       <div className="max-w-md w-full bg-surface border border-outline rounded-2xl p-8 shadow-xl text-center space-y-4">
-        <div className="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-xl font-bold">
-          ⚠️
+        <div className="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+          <AlertTriangle className="w-6 h-6" />
         </div>
         <div>
           <span className="text-[11px] font-mono uppercase text-secondary font-bold tracking-wider">

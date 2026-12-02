@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Lock } from 'lucide-react';
 import { UserSession, setStoredSession } from '@/lib/session';
 
 interface GoogleAuthModalProps {
@@ -191,8 +192,11 @@ export const GoogleAuthModal: React.FC<GoogleAuthModalProps> = ({
 
         {/* Footer info for Cloud Console setup */}
         <div className="p-3 bg-slate-50 border-t border-slate-200 text-center">
-          <p className="text-[10px] text-slate-500">
-            🔒 Protected by Google OAuth 2.0 • Real credentials can be configured in <code className="bg-slate-200 px-1 rounded text-slate-700">.env.local</code>
+          <p className="text-[10px] text-slate-500 inline-flex items-center justify-center gap-1.5 flex-wrap">
+            <Lock className="w-3 h-3 text-slate-500 shrink-0" />
+            <span>
+              Protected by Google OAuth 2.0 • Real credentials can be configured in <code className="bg-slate-200 px-1 rounded text-slate-700">.env.local</code>
+            </span>
           </p>
         </div>
       </div>

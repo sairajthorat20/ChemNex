@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Factory, FlaskConical, FileCheck2, CreditCard, Pill, FileText } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 
@@ -113,7 +114,9 @@ export const KycWizard: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-2xl">🏭</span>
+                      <div className="w-9 h-9 rounded-lg bg-primary text-accent flex items-center justify-center">
+                        <Factory className="w-4 h-4" />
+                      </div>
                       <span className="text-xs font-mono font-bold text-primary">Active Selection</span>
                     </div>
                     <span className="font-bold text-sm text-primary block">Buyer (Manufacturing Co.)</span>
@@ -127,7 +130,9 @@ export const KycWizard: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-2xl">🧪</span>
+                      <div className="w-9 h-9 rounded-lg bg-primary text-accent flex items-center justify-center">
+                        <FlaskConical className="w-4 h-4" />
+                      </div>
                       <span className="text-xs font-mono font-bold text-primary">Active Selection</span>
                     </div>
                     <span className="font-bold text-sm text-primary block">Chemical Supplier / Manufacturer</span>
@@ -307,7 +312,9 @@ export const KycWizard: React.FC = () => {
                 <div className="space-y-3">
                   <div className="p-4 border border-outline rounded-lg flex items-center justify-between bg-surface-container-low">
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">📋</span>
+                      <div className="w-9 h-9 rounded-lg bg-surface border border-outline flex items-center justify-center text-primary shrink-0">
+                        <FileCheck2 className="w-4 h-4" />
+                      </div>
                       <div>
                         <span className="font-bold text-xs text-primary block">GSTIN Certificate (Form GST REG-06)</span>
                         <span className="text-[11px] text-emerald-700 font-medium">✓ Uploaded: GSTIN_Certificate_2026.pdf</span>
@@ -318,7 +325,9 @@ export const KycWizard: React.FC = () => {
 
                   <div className="p-4 border border-outline rounded-lg flex items-center justify-between bg-surface-container-low">
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">💳</span>
+                      <div className="w-9 h-9 rounded-lg bg-surface border border-outline flex items-center justify-center text-primary shrink-0">
+                        <CreditCard className="w-4 h-4" />
+                      </div>
                       <div>
                         <span className="font-bold text-xs text-primary block">Company PAN Card Copy</span>
                         <span className="text-[11px] text-emerald-700 font-medium">✓ Uploaded: Company_PAN_Card.pdf</span>
@@ -329,7 +338,9 @@ export const KycWizard: React.FC = () => {
 
                   <div className="p-4 border border-outline rounded-lg flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">🏭</span>
+                      <div className="w-9 h-9 rounded-lg bg-surface-container border border-outline flex items-center justify-center text-primary shrink-0">
+                        <Factory className="w-4 h-4" />
+                      </div>
                       <div>
                         <span className="font-bold text-xs text-primary block">State Pollution Control Board NOC (Consent to Operate)</span>
                         <span className="text-[11px] text-secondary">Required for bulk storage of Category III solvents</span>
@@ -350,7 +361,9 @@ export const KycWizard: React.FC = () => {
 
                   <div className="p-4 border border-outline rounded-lg flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">💊</span>
+                      <div className="w-9 h-9 rounded-lg bg-surface-container border border-outline flex items-center justify-center text-primary shrink-0">
+                        <Pill className="w-4 h-4" />
+                      </div>
                       <div>
                         <span className="font-bold text-xs text-primary block">State FDA Drug Manufacturing License (Form 25/28)</span>
                         <span className="text-[11px] text-secondary">Required for USP/IP excipient and API procurement</span>
@@ -425,8 +438,9 @@ export const KycWizard: React.FC = () => {
                     <span className="text-secondary block mb-1">Attached Compliance Documents ({uploadedDocs.length}):</span>
                     <div className="flex flex-wrap gap-2">
                       {uploadedDocs.map((doc) => (
-                        <span key={doc} className="font-mono bg-surface px-2.5 py-1 rounded border border-outline text-[11px] text-primary">
-                          📄 {doc}
+                        <span key={doc} className="inline-flex items-center gap-1 font-mono bg-surface px-2.5 py-1 rounded border border-outline text-[11px] text-primary">
+                          <FileText className="w-3 h-3 text-secondary" />
+                          <span>{doc}</span>
                         </span>
                       ))}
                     </div>

@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Factory, FlaskConical } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { setStoredSession, UserSession } from '@/lib/session';
 import { getGoogleOAuthURL } from '@/lib/google-auth';
@@ -124,7 +124,9 @@ export const RegisterForm: React.FC = () => {
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-2xl">🏭</span>
+                  <div className="w-9 h-9 rounded-lg bg-primary text-accent flex items-center justify-center">
+                    <Factory className="w-4 h-4" />
+                  </div>
                   <span
                     className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
                       role === 'BUYER' ? 'border-primary' : 'border-slate-300'
@@ -151,7 +153,9 @@ export const RegisterForm: React.FC = () => {
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-2xl">🧪</span>
+                  <div className="w-9 h-9 rounded-lg bg-primary text-accent flex items-center justify-center">
+                    <FlaskConical className="w-4 h-4" />
+                  </div>
                   <span
                     className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${
                       role === 'SUPPLIER' ? 'border-primary' : 'border-slate-300'

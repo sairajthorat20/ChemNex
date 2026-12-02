@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { MapPin } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { sampleRfqData, SupplierQuote } from '@/lib/procurement-data';
@@ -115,8 +116,9 @@ export const QuotationComparisonMatrix: React.FC = () => {
                     <span className="font-bold text-primary text-sm block">
                       {quote.supplierName}
                     </span>
-                    <span className="text-[11px] text-secondary font-mono">
-                      📍 {quote.plantLocation}
+                    <span className="text-[11px] text-secondary font-mono inline-flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-slate-400" />
+                      <span>{quote.plantLocation}</span>
                     </span>
                     {quote.isBestValue && (
                       <span className="inline-block mt-1 bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider font-mono">

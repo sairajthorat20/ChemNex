@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { Ban, Clock, CheckCircle2 } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import {
@@ -89,7 +90,7 @@ export const EligibilityMatrix: React.FC = () => {
           <div>
             <div className="flex items-center justify-between mb-3">
               <Badge variant="restricted">Restricted</Badge>
-              <span className="text-rose-700 text-lg font-bold">⛔</span>
+              <Ban className="w-4 h-4 text-rose-700" />
             </div>
             <h2 className="font-bold text-base text-primary">
               Acetic Anhydride
@@ -124,18 +125,21 @@ export const EligibilityMatrix: React.FC = () => {
 
           <div>
             {activeEval.state === 'ELIGIBLE' && (
-              <span className="bg-emerald-50 text-emerald-800 border border-emerald-300 px-3.5 py-1.5 rounded text-xs font-bold font-mono">
-                ✓ ELIGIBLE: Full Purchasing Authorization
+              <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-300 px-3.5 py-1.5 rounded text-xs font-bold font-mono">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>ELIGIBLE: Full Purchasing Authorization</span>
               </span>
             )}
             {activeEval.state === 'PENDING' && (
-              <span className="bg-amber-50 text-amber-800 border border-amber-300 px-3.5 py-1.5 rounded text-xs font-bold font-mono">
-                ⏳ PENDING: Statutory Verification Needed
+              <span className="inline-flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-300 px-3.5 py-1.5 rounded text-xs font-bold font-mono">
+                <Clock className="w-3.5 h-3.5" />
+                <span>PENDING: Statutory Verification Needed</span>
               </span>
             )}
             {activeEval.state === 'RESTRICTED' && (
-              <span className="bg-rose-50 text-rose-800 border border-rose-300 px-3.5 py-1.5 rounded text-xs font-bold font-mono">
-                ⛔ RESTRICTED: Procurement Blocked
+              <span className="inline-flex items-center gap-1.5 bg-rose-50 text-rose-800 border border-rose-300 px-3.5 py-1.5 rounded text-xs font-bold font-mono">
+                <Ban className="w-3.5 h-3.5" />
+                <span>RESTRICTED: Procurement Blocked</span>
               </span>
             )}
           </div>
