@@ -44,7 +44,7 @@ Functional and non-functional requirements covering Milestone v1.0/v2.0 (Complet
 | **REQ-21** | Server-side RBAC middleware (`middleware.ts`) and statutory purchase eligibility enforcement inside `POST /api/rfqs`. | Security Audit | 12 | Complete |
 | **REQ-22** | Admin KYC approval/rejection API persisting `AuditLog`, shipment milestone updates API, and presigned S3 download URLs. | API Gap Audit | 13 | Complete |
 | **REQ-23** | Industrial SVG procurement and compliance analytics charts across Buyer, Supplier, and Admin dashboards. | UX Roadmap | 13 | Complete |
-| **REQ-24** | Automated Vitest test suite validating CAS checksums, GSTIN/PAN regex, and XSS sanitization. | QA Audit | 14 | Planned |
+| **REQ-24** | Automated Vitest test suite validating CAS checksums, GSTIN/PAN regex, and XSS sanitization. | QA Audit | 14 | Complete |
 
 ---
 
@@ -58,4 +58,4 @@ Functional and non-functional requirements covering Milestone v1.0/v2.0 (Complet
 | **NFR-04** | Indexed Prisma PostgreSQL schema for CAS numbers, chemical names, and company IDs. | Performance | 3 | Complete |
 | **NFR-05** | Secure S3 presigned upload validation (MIME-type allowlist & size limit). | Compliance | 8 | Complete |
 | **NFR-06** | Cryptographically signed `httpOnly` session cookies and server-enforced RBAC middleware. | Security | 12 | Complete |
-| **NFR-07** | Automated CI quality gates running `eslint`, `vitest`, `prisma validate`, `tsc`, and `next build`. | Reliability | 14 | Planned |
+| **NFR-07** | Automated CI quality gates running `eslint`, `vitest`, `prisma validate`, `tsc`, and `next build`. | Reliability | 14 | Complete |

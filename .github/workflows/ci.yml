@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify:
-    name: Typecheck, Validate & Build
+    name: Lint, Test, Typecheck & Build
     runs-on: ubuntu-latest
 
     env:
@@ -36,6 +36,12 @@ jobs:
 
       - name: Generate Prisma Client
         run: npx prisma generate
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run Unit Tests
+        run: npm test
 
       - name: Run TypeScript Typecheck
         run: npx tsc --noEmit

@@ -6,8 +6,8 @@ updated: 2026-12-02T18:42:00+05:30
 
 # Roadmap — ChemNex B2B Chemical Marketplace
 
-> **Current Phase:** 14 - Automated Testing & CI Pipeline Hardening  
-> **Status:** ready for execution
+> **Current Phase:** Milestone v3.0 Complete (Phases 10–14)  
+> **Status:** complete (100%)
 
 ## Must-Haves (Milestone v1.0 & v2.0 — Complete ✅)
 
@@ -31,7 +31,7 @@ updated: 2026-12-02T18:42:00+05:30
 - [x] Wire all UI screens (Marketplace, Add Chemical, RFQ, Quotations, Orders, Document Vault) to live `/api/*` endpoints.
 - [x] Signed `httpOnly` server session cookies, Google OAuth DB upsert, `middleware.ts` RBAC guard, and server-side eligibility checks in `POST /api/rfqs`.
 - [x] Admin verification & shipment milestone write APIs + presigned S3 downloads + dashboard SVG analytics charts.
-- [ ] Automated Vitest compliance unit tests and hardened CI pipeline (`npm run lint` + `npm test`).
+- [x] Automated Vitest compliance unit tests and hardened CI pipeline (`npm run lint` + `npm test`).
 
 ---
 
@@ -99,13 +99,13 @@ updated: 2026-12-02T18:42:00+05:30
 ---
 
 ### Phase 14: Automated Testing & CI Pipeline Hardening
-**Status:** 📋 Planned  
+**Status:** ✅ Complete  
 **Objective:** Add Vitest unit tests covering statutory regex/checksum validators & XSS sanitization, and update `.github/workflows/ci.yml` to enforce linting and tests on every push.  
 **Depends on:** Phase 11, Phase 12  
 **Requirements:** REQ-24, NFR-07  
 
 **Plans:**
-- [ ] Plan 14.1: Vitest compliance test suite & hardened CI pipeline
+- [x] Plan 14.1: Vitest compliance test suite & hardened CI pipeline
 
 ---
 
@@ -118,4 +118,4 @@ updated: 2026-12-02T18:42:00+05:30
 | 11. Frontend-to-API Data Wiring | ✅ | 2/2 | 100% |
 | 12. Server Auth, RBAC & Compliance | ✅ | 2/2 | 100% |
 | 13. Admin Audit, Logistics & Charts | ✅ | 2/2 | 100% |
-| 14. Automated Testing & CI Hardening | 📋 | 0/1 | 0% |
+| 14. Automated Testing & CI Hardening | ✅ | 1/1 | 100% |
